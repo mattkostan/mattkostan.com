@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Matt Kostan | Founder of ProductPinion, ecommerce speaker</title>
+  <title>Matt Kostan | Shopper psychology expert and founder of ProductPinion</title>
   <meta name="description" content="Matt Kostan is the founder of ProductPinion and a speaker at Amazon and ecommerce conferences. He's built three seven figure brands and helped grow inFlow to over $15M ARR.">
   <link rel="canonical" href="https://mattkostan.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -44,14 +44,20 @@
 
     .hero { position:relative; min-height:min(92svh, 860px); display:flex; align-items:flex-end; overflow:hidden; background:var(--navy) url(/assets/stage-poster.jpg) center/cover; color:#fff; }
     .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-    .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(15,20,38,.92) 0%, rgba(15,20,38,.35) 45%, rgba(15,20,38,0) 70%); }
+    .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(15,20,38,.95) 0%, rgba(15,20,38,.62) 40%, rgba(15,20,38,.55) 100%); }
     .hero .wrap { position:relative; z-index:1; padding-bottom:clamp(2rem, 6vw, 4.5rem); }
     .hero h1 { margin:0; font-weight:850; font-stretch:125%; text-transform:uppercase; line-height:.86; letter-spacing:-0.01em; font-size:clamp(3.4rem, 13.5vw, 11.5rem); }
     .hero h1 span { display:block; }
-    .hero p { margin:1.25rem 0 0; max-width:34rem; font-size:clamp(1.125rem, 1vw + 0.9rem, 1.4rem); line-height:1.45; }
-    .hero h1 span, .hero p { animation:rise .9s cubic-bezier(.2,.7,.2,1) both; }
+    .hero .headline { margin:1.5rem 0 0; font-weight:800; font-stretch:112%; font-size:clamp(1.6rem, 2.2vw + 1rem, 2.75rem); line-height:1.08; letter-spacing:-0.01em; }
+    .hero p:not(.headline) { margin:0.75rem 0 0; max-width:36rem; font-size:clamp(1.0625rem, 0.8vw + 0.9rem, 1.3rem); line-height:1.45; color:rgba(255,255,255,.85); }
+    .press { background:var(--ink); color:rgba(255,255,255,.7); border-top:1px solid rgba(255,255,255,.08); }
+    .press .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem clamp(1.5rem, 5vw, 4.5rem); padding-block:1.4rem; }
+    .press span { font-size:0.95rem; }
+    .press strong { color:#fff; font-weight:700; font-stretch:105%; font-size:clamp(1.05rem, 0.6vw + 0.9rem, 1.35rem); }
+    .hero h1 span, .hero .headline, .hero p { animation:rise .9s cubic-bezier(.2,.7,.2,1) both; }
     .hero h1 span:nth-child(2) { animation-delay:.08s; }
-    .hero p { animation-delay:.22s; }
+    .hero .headline { animation-delay:.18s; }
+    .hero p { animation-delay:.28s; }
     @keyframes rise { from { opacity:0; transform:translateY(0.35em); } }
 
     .about { background:var(--red); color:#fff; }
@@ -109,7 +115,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .hero video { display:none; }
-      .hero h1 span, .hero p { animation:none; }
+      .hero h1 span, .hero .headline, .hero p { animation:none; }
     }
   </style>
 </head>
@@ -120,9 +126,13 @@
     </video>
     <div class="wrap">
       <h1><span>Matt</span><span>Kostan</span></h1>
-      <p>I build brands by asking real shoppers what they think, then doing what they say. Now I help hundreds of brands do the same at ProductPinion.</p>
+      <p class="headline">Shopper psychology expert</p>
+      <p>I find out why people actually buy, then turn it into sales. Three seven figure brands, 8 Kickstarters, and now hundreds of brands tested with real shoppers at ProductPinion.</p>
     </div>
   </header>
+  <div class="press" aria-label="Press">
+    <div class="wrap"><span>Featured in</span><strong>Forbes</strong><strong>Entrepreneur</strong><strong>Business Insider</strong></div>
+  </div>
 
   <main>
     <section class="about" aria-labelledby="about-h">
