@@ -162,7 +162,7 @@
         <div class="step" data-shape="groupon"><div class="card"><b>Every category</b><p>I became one of the largest physical goods distributors for Groupon Canada, which meant split testing deals in almost every product category there is.</p></div></div>
         <div class="step" data-shape="three"><div class="card"><b>3 brands</b><p>Built from scratch to seven figures, each in a completely different category.</p></div></div>
         <div class="step" data-shape="eight"><div class="card"><b>8 Kickstarters</b><p>Launched successfully. Backers told me what to build, and I built it.</p></div></div>
-        <div class="step" data-shape="globe"><div class="card"><b>Dream 100</b><p>Named to Kevin King's Dream 100 in the Amazon space, and invited onto stages at the biggest ecommerce events. 34+ countries and counting.</p></div></div>
+        <div class="step" data-shape="award"><div class="card"><b>Dream 100</b><p>Named a Billion Dollar Sellers Dream 100 member, Kevin King's list of the people to follow in the Amazon space.</p></div></div>
         <div class="step pp" data-shape="pp"><div class="card"><b>ProductPinion</b><p>So I built the tool I always wanted. Real shoppers, real feedback, before you spend a dollar. Now hundreds of brands use it to find out why people buy.</p></div></div>
       </div>
     </section>
@@ -242,7 +242,7 @@
     }
     const ring = (n, r, cx = 0, cy = 0) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
 
-    function buildShapes(faceImg, ppImg) {
+    function buildShapes(faceImg, ppImg, awardImg) {
       // face: keep skin and hair, drop the red wall and shirt (low green channel)
       shapes.face = sample((g, S) => {
         g.drawImage(faceImg, 0, 0, S, S);
@@ -288,11 +288,16 @@
         return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, .8];
       });
 
-      shapes.globe = Array.from({ length: N }, (_, k) => {
-        if (k % 3 === 0) { const a = Math.random() * 7, r = .44 + rnd(-.008, .008); return [Math.cos(a) * r, Math.sin(a) * r, .7, 1]; }
-        const lat = Math.asin(rnd(-1, 1)), lon = rnd(0, Math.PI), x = Math.cos(lat) * Math.cos(lon), z = Math.cos(lat) * Math.sin(lon);
-        return [x * .3, Math.sin(lat) * .3, .35 + z * .65];
-      });
+      // award: brightness weighted, so the DREAM 100 center reads and the laurels stay lighter
+      shapes.award = (() => {
+        const S = 360, c = document.createElement('canvas'); c.width = c.height = S;
+        const g = c.getContext('2d', { willReadFrequently: true }), r = awardImg.width / awardImg.height;
+        g.drawImage(awardImg, 0, (S - S / r) / 2, S, S / r);
+        const d = g.getImageData(0, 0, S, S).data, pts = [];
+        for (let y = 0; y < S; y += 1) for (let x = 0; x < S; x += 1) { const al = d[(y * S + x) * 4 + 3]; if (al > 20 && Math.random() * 255 < al * .5) pts.push([x / S - .5, y / S - .5, al / 255]); }
+        for (let k = pts.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pts[k], pts[j]] = [pts[j], pts[k]]; }
+        return Array.from({ length: N }, (_, k) => { const p = pts[k % pts.length]; return [p[0] * 1.3, p[1] * 1.3 + .03, p[2]]; });
+      })();
 
       shapes.pp = sample((g, S) => { g.imageSmoothingQuality = 'high'; g.drawImage(ppImg, S * .1, S * .1, S * .8, S * .8); }, { step: 2 })
         .map(p => [p[0], p[1], 1, p[2], p[3], p[4]]);
@@ -302,7 +307,7 @@
     function colorFor(shape, p, k) {
       if (shape === 'pp') return [p[3], p[4], p[5]];
       if (shape === 'face') return mix(RED, PEACH, p[2]);
-      if (shape === 'globe' && p[3] === 1) return PEACH;
+      if (shape === 'award') return mix(PEACH, WHITE, p[2] * .6);
       return mix(RED, WHITE, p[2] * .7);
     }
     const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -353,9 +358,9 @@
     }
 
     const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = src; });
-    Promise.all([load('/assets/photos/headshot.jpg'), load('/assets/pp-icon.png'), document.fonts.load('800 40px Poppins')]).then(([face, pp]) => {
+    Promise.all([load('/assets/photos/headshot.jpg'), load('/assets/pp-icon.png'), load('/assets/dream100-mask.png'), document.fonts.load('800 40px Poppins')]).then(([face, pp, award]) => {
       parts = Array.from({ length: N }, () => ({ delay: rnd(0, .18), swirl: rnd(.01, .06), ang: rnd(0, 6.283), size: rnd(1.4, 3.1) * (innerWidth < 760 ? .8 : 1), sp: rnd(.4, 1.2), ph: rnd(0, 6.283) }));
-      buildShapes(face, pp); resize();
+      buildShapes(face, pp, award); resize();
       new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '200px' }).observe(section);
       addEventListener('resize', resize);
     });
