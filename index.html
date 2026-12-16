@@ -70,7 +70,7 @@
     h2 { margin:0 0 2.5rem; font-weight:800; font-stretch:112%; font-size:clamp(1.9rem, 2.4vw + 1rem, 3rem); line-height:1.05; letter-spacing:-0.01em; }
     .about h2 { margin-bottom:1.25rem; }
 
-    .story { position:relative; background:var(--ink); color:#fff; }
+    .story { position:relative; background:var(--ink); color:#fff; clip-path:inset(0); }
     .story canvas { position:sticky; top:0; display:block; width:100%; height:100vh; height:100svh; margin-bottom:-100vh; margin-bottom:-100svh; }
     .story .steps { position:relative; z-index:1; }
     .story .step { min-height:100vh; min-height:100svh; display:flex; align-items:center; }
@@ -277,19 +277,20 @@
       });
 
       shapes.globe = Array.from({ length: N }, (_, k) => {
-        if (k % 3 === 0) { const a = Math.random() * 7, r = .44 + rnd(-.008, .008); return [Math.cos(a) * r, Math.sin(a) * r, .7]; }
+        if (k % 3 === 0) { const a = Math.random() * 7, r = .44 + rnd(-.008, .008); return [Math.cos(a) * r, Math.sin(a) * r, .7, 1]; }
         const lat = Math.asin(rnd(-1, 1)), lon = rnd(0, Math.PI), x = Math.cos(lat) * Math.cos(lon), z = Math.cos(lat) * Math.sin(lon);
         return [x * .3, Math.sin(lat) * .3, .35 + z * .65];
       });
 
       shapes.pp = sample((g, S) => { g.imageSmoothingQuality = 'high'; g.drawImage(ppImg, S * .1, S * .1, S * .8, S * .8); }, { step: 2 })
         .map(p => [p[0], p[1], 1, p[2], p[3], p[4]]);
+      for (const k in shapes) shapes[k].sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
     }
 
     function colorFor(shape, p, k) {
       if (shape === 'pp') return [p[3], p[4], p[5]];
       if (shape === 'face') return mix(RED, PEACH, p[2]);
-      if (shape === 'globe' && k % 3 === 0) return PEACH;
+      if (shape === 'globe' && p[3] === 1) return PEACH;
       return mix(RED, WHITE, p[2] * .7);
     }
     const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -305,13 +306,15 @@
       return raw;
     }
 
-    let t0 = performance.now(), running = false;
+    let t0 = performance.now(), running = false, sp = null;
     function frame(now) {
       if (!running) return;
-      const time = (now - t0) / 1000, pr = progress(), i = Math.min(Math.floor(pr), steps.length - 2);
+      const time = (now - t0) / 1000, target = progress();
+      sp = sp === null || reduce ? target : sp + (target - sp) * .07;
+      const pr = sp, i = Math.min(Math.floor(pr), steps.length - 2);
       let f = pr - i;
       // hold each shape for a beat, then travel
-      f = Math.min(Math.max((f - .2) / .6, 0), 1);
+      f = Math.min(Math.max((f - .12) / .76, 0), 1);
       if (reduce) f = f < .5 ? 0 : 1;
       const A = shapes[order[i]], B = shapes[order[i + 1]], nA = order[i], nB = order[i + 1];
       const wide = W > 760, cx = wide ? W * .64 : W / 2, cy = wide ? H / 2 : H * .38, scale = Math.min(wide ? W * .5 : W * .95, H * .78);
@@ -319,7 +322,7 @@
       ctx.globalCompositeOperation = 'lighter';
       for (let k = 0; k < N; k++) {
         const pa = A[k], pb = B[k], q = parts[k];
-        const d = Math.min(Math.max((f - q.delay) / (1 - .35), 0), 1), e = ease(d);
+        const d = Math.min(Math.max((f - q.delay) / (1 - .18), 0), 1), e = ease(d);
         const swirl = Math.sin(e * Math.PI) * q.swirl;
         let x = pa[0] + (pb[0] - pa[0]) * e + Math.cos(q.ang) * swirl;
         let y = pa[1] + (pb[1] - pa[1]) * e + Math.sin(q.ang) * swirl;
@@ -339,7 +342,7 @@
 
     const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = src; });
     Promise.all([load('/assets/photos/headshot.jpg'), load('/assets/pp-icon.png'), document.fonts.load('900 40px Archivo')]).then(([face, pp]) => {
-      parts = Array.from({ length: N }, () => ({ delay: rnd(0, .35), swirl: rnd(.02, .14), ang: rnd(0, 6.283), size: rnd(1.4, 3.1) * (innerWidth < 760 ? .8 : 1), sp: rnd(.4, 1.2), ph: rnd(0, 6.283) }));
+      parts = Array.from({ length: N }, () => ({ delay: rnd(0, .18), swirl: rnd(.01, .06), ang: rnd(0, 6.283), size: rnd(1.4, 3.1) * (innerWidth < 760 ? .8 : 1), sp: rnd(.4, 1.2), ph: rnd(0, 6.283) }));
       buildShapes(face, pp); resize();
       new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '200px' }).observe(section);
       addEventListener('resize', resize);
