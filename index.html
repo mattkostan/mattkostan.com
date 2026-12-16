@@ -87,11 +87,13 @@
     .speaking { background:var(--sky); padding-block:clamp(4rem, 9vw, 8rem); }
     .speaking .wrap { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:clamp(2rem, 5vw, 5rem); }
     .speaking .intro { max-width:var(--measure); margin:0 0 2rem; }
-    .logos { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.9rem; }
-    .logos li { position:relative; aspect-ratio:2.3 / 1; border-radius:12px; overflow:hidden; box-shadow:0 1px 0 rgba(15,20,38,.06); }
-    .logos img { position:absolute; inset:12%; width:76%; height:76%; object-fit:contain; opacity:0; }
-    .logos canvas { position:absolute; inset:0; width:100%; height:100%; }
-    @media (prefers-reduced-motion: reduce) { .logos img { opacity:1; } .logos canvas { display:none; } }
+    .reel { position:relative; height:calc(var(--n) * 42vh + 100vh); margin-top:clamp(3rem, 6vw, 5rem); }
+    .reel-stage { position:sticky; top:0; height:100vh; height:100svh; display:flex; align-items:center; }
+    .reel-band { position:relative; width:100%; height:min(62vh, 460px); background:var(--ink); overflow:hidden; }
+    .reel-band canvas { position:absolute; inset:0; width:100%; height:100%; }
+    .reel-names { position:absolute; left:0; bottom:1.4rem; display:flex; gap:3rem; margin:0; padding:0 50vw; list-style:none; white-space:nowrap; will-change:transform; }
+    .reel-names li { color:rgba(255,255,255,.35); font-weight:600; transition:color .3s; }
+    .reel-names li.on { color:#fff; }
     .speaking figure { margin:0; align-self:start; position:sticky; top:2rem; }
     .speaking figure img { width:100%; height:auto; }
     .btn { display:inline-block; margin-top:2rem; padding:0.9rem 1.4rem; background:var(--red); color:#fff; text-decoration:none; font-weight:700; }
@@ -172,14 +174,6 @@
         <div>
           <h2 id="speaking-h">On stage</h2>
           <p class="intro">I speak at Amazon and ecommerce conferences around the world, from small workshops to rooms of thousands. Every talk is built on real tests and real numbers, never theory.</p>
-          <ul class="logos" aria-label="Events I've spoken at">
-            <li style="background:#04010b"><img src="/assets/logos/seller-sessions.png" alt="Seller Sessions Live" loading="lazy"></li>
-            <li style="background:#ffffff"><img src="/assets/logos/billion-dollar-seller-summit.png" alt="Billion Dollar Seller Summit" loading="lazy"></li>
-            <li style="background:#1a091c"><img src="/assets/logos/prosper.png" alt="Prosper Show" loading="lazy"></li>
-            <li style="background:#ffffff"><img src="/assets/logos/asgtg.png" alt="Amazon Seller Group (ASGTG)" loading="lazy"></li>
-            <li style="background:#ffffff"><img src="/assets/logos/sellercon-amazing.png" alt="SellerCon by Amazing.com" loading="lazy"></li>
-            <li style="background:#ffffff"><img src="/assets/logos/global-sellers.png" alt="Global Sellers, Amazon Biznes Know How, Poland" loading="lazy"></li>
-          </ul>
           <a class="btn" href="https://www.linkedin.com/in/mattkostan">Ask me to speak at your event</a>
         </div>
         <figure>
@@ -188,6 +182,21 @@
             <img src="/assets/photos/full.jpg" width="900" height="1350" alt="Matt Kostan standing with arms crossed" loading="lazy">
           </picture>
         </figure>
+      </div>
+      <div class="reel" style="--n:6">
+        <div class="reel-stage">
+          <div class="reel-band">
+            <canvas id="reel-canvas" aria-hidden="true"></canvas>
+            <ol class="reel-names" aria-label="Events I've spoken at">
+              <li data-logo="/assets/logos/seller-sessions.png">Seller Sessions Live</li>
+              <li data-logo="/assets/logos/billion-dollar-seller-summit.png">Billion Dollar Seller Summit</li>
+              <li data-logo="/assets/logos/prosper.png">Prosper Show</li>
+              <li data-logo="/assets/logos/asgtg.png">Amazon Seller Group</li>
+              <li data-logo="/assets/logos/sellercon-amazing.png">SellerCon</li>
+              <li data-logo="/assets/logos/global-sellers.png">Global Sellers, Poland</li>
+            </ol>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -222,7 +231,7 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const N = innerWidth < 760 ? 1100 : 1800;
     const RED = [211, 15, 47], PEACH = [246, 185, 163], BLUE = [9, 197, 237], GREEN = [103, 249, 169], WHITE = [235, 240, 255];
-    let W = 0, H = 0, dpr = 1, shapes = {}, order = steps.map(s => s.dataset.shape), parts = [];
+    let W = 0, H = 0, dpr = 1, detailImg = null, detail = null, shapes = {}, order = steps.map(s => s.dataset.shape), parts = [];
     const rnd = (a, b) => a + Math.random() * (b - a);
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
@@ -315,6 +324,23 @@
     function resize() {
       dpr = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight;
       canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildDetail();
+    }
+    // fine halftone of the whole medallion, drawn once, faded in when the award scene settles
+    function buildDetail() {
+      if (!detailImg) return;
+      const wide = W > 760, scale = Math.min(wide ? W * .5 : W * .95, H * .78), dw = Math.min(scale * 1.3, W * .96), dh = dw * detailImg.height / detailImg.width;
+      const o = document.createElement('canvas'); o.width = Math.ceil(dw * dpr); o.height = Math.ceil(dh * dpr);
+      const g = o.getContext('2d'); g.scale(dpr, dpr);
+      const sc = document.createElement('canvas'); sc.width = Math.ceil(dw); sc.height = Math.ceil(dh);
+      const sg = sc.getContext('2d', { willReadFrequently: true }); sg.drawImage(detailImg, 0, 0, sc.width, sc.height);
+      const d = sg.getImageData(0, 0, sc.width, sc.height).data, step = wide ? 2.6 : 1.7;
+      for (let y = step / 2; y < dh; y += step) for (let x = step / 2; x < dw; x += step) {
+        const a = Math.pow(d[((y | 0) * sc.width + (x | 0)) * 4 + 3] / 255, .6); if (a < .2) continue;
+        g.fillStyle = `rgba(${246 + 9 * a | 0},${185 + 60 * a | 0},${163 + 80 * a | 0},${.35 + .65 * a})`;
+        g.beginPath(); g.arc(x, y, step * .48 * Math.sqrt(a), 0, 6.283); g.fill();
+      }
+      detail = { c: o, w: dw, h: dh };
     }
 
     function progress() {
@@ -336,6 +362,10 @@
       const A = shapes[order[i]], B = shapes[order[i + 1]], nA = order[i], nB = order[i + 1];
       const wide = W > 760, cx = wide ? W * .64 : W / 2, cy = wide ? H / 2 : H * .38, scale = Math.min(wide ? W * .5 : W * .95, H * .78);
       ctx.clearRect(0, 0, W, H);
+      const ai = order.indexOf('award'), settle = reduce ? (Math.round(pr) === ai ? 1 : 0) : Math.max(0, 1 - Math.abs(pr - ai) / .32);
+      const sEase = settle * settle * (3 - 2 * settle);
+      if (detail && sEase > 0) { ctx.globalAlpha = sEase; ctx.drawImage(detail.c, cx - detail.w / 2, cy + .03 * scale - detail.h / 2, detail.w, detail.h); ctx.globalAlpha = 1; }
+      const pAlpha = 1 - sEase * .85;
       ctx.globalCompositeOperation = 'lighter';
       for (let k = 0; k < N; k++) {
         const pa = A[k], pb = B[k], q = parts[k];
@@ -348,9 +378,9 @@
         const lum = pa[2] + ((nB === 'pp' ? 1 : pb[2]) - pa[2]) * e;
         const r = q.size * (.55 + lum * .75);
         const px = cx + x * scale, py = cy + y * scale;
-        ctx.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},.16)`;
+        ctx.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${.16 * pAlpha})`;
         ctx.beginPath(); ctx.arc(px, py, r * 2.6, 0, 6.283); ctx.fill();
-        ctx.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},.9)`;
+        ctx.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${.9 * pAlpha})`;
         ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
       }
       ctx.globalCompositeOperation = 'source-over';
@@ -358,7 +388,8 @@
     }
 
     const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = src; });
-    Promise.all([load('/assets/photos/headshot.jpg'), load('/assets/pp-icon.png'), load('/assets/dream100-mask.png'), document.fonts.load('800 40px Poppins')]).then(([face, pp, award]) => {
+    Promise.all([load('/assets/photos/headshot.jpg'), load('/assets/pp-icon.png'), load('/assets/dream100-mask.png'), load('/assets/dream100-detail.png'), document.fonts.load('800 40px Poppins')]).then(([face, pp, award, det]) => {
+      detailImg = det;
       parts = Array.from({ length: N }, () => ({ delay: rnd(0, .18), swirl: rnd(.01, .06), ang: rnd(0, 6.283), size: rnd(1.4, 3.1) * (innerWidth < 760 ? .8 : 1), sp: rnd(.4, 1.2), ph: rnd(0, 6.283) }));
       buildShapes(face, pp, award); resize();
       new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '200px' }).observe(section);
@@ -368,60 +399,69 @@
   </script>
   <script>
   (() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const tiles = [...document.querySelectorAll('.logos li')].map(li => {
-      const img = li.querySelector('img'), c = document.createElement('canvas');
-      c.setAttribute('aria-hidden', 'true'); li.appendChild(c);
-      return { li, img, c, ctx: c.getContext('2d'), dots: [], t: 0 };
-    });
-    const STEP = 5;
-    function build(tile) {
-      const { li, img, c } = tile, w = li.clientWidth, h = li.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
-      c.width = w * dpr; c.height = h * dpr; tile.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // where object-fit: contain puts the image inside the 76% box
-      const bw = w * .76, bh = h * .76, r = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
-      const dw = img.naturalWidth * r, dh = img.naturalHeight * r, dx = w * .12 + (bw - dw) / 2, dy = h * .12 + (bh - dh) / 2;
-      const off = document.createElement('canvas'); off.width = Math.ceil(w); off.height = Math.ceil(h);
-      const g = off.getContext('2d', { willReadFrequently: true }); g.drawImage(img, dx, dy, dw, dh);
-      const d = g.getImageData(0, 0, off.width, off.height).data;
-      const bg = getComputedStyle(li).backgroundColor.match(/\d+/g).map(Number);
-      tile.dots = [];
-      for (let y = STEP / 2; y < h; y += STEP) for (let x = STEP / 2; x < w; x += STEP) {
-        const i = ((y | 0) * off.width + (x | 0)) * 4; if (!d[i + 3]) continue;
-        const diff = (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2])) / 765;
-        if (diff < .12) continue;
-        tile.dots.push([x, y, Math.min(1, diff * 1.8), `rgb(${d[i]},${d[i + 1]},${d[i + 2]})`]);
+    const reel = document.querySelector('.reel'), canvas = document.getElementById('reel-canvas'), band = canvas.parentElement;
+    const names = [...reel.querySelectorAll('.reel-names li')], strip = reel.querySelector('.reel-names');
+    const ctx = canvas.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const N = innerWidth < 760 ? 1000 : 1500, OW = 600, OH = 260;
+    const rnd = (a, b) => a + Math.random() * (b - a), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let W = 0, H = 0, shapes = [], parts = [], sp = null, running = false, t0 = performance.now();
+
+    function sample(img) {
+      const c = document.createElement('canvas'); c.width = OW; c.height = OH;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      const r = Math.min(OW / img.naturalWidth, OH / img.naturalHeight), dw = img.naturalWidth * r, dh = img.naturalHeight * r;
+      g.drawImage(img, (OW - dw) / 2, (OH - dh) / 2, dw, dh);
+      const d = g.getImageData(0, 0, OW, OH).data;
+      const bi = (Math.round((OH - dh) / 2 + 2) * OW + Math.round((OW - dw) / 2 + 2)) * 4, bg = [d[bi], d[bi + 1], d[bi + 2]];
+      const pts = [];
+      for (let y = 0; y < OH; y += 2) for (let x = 0; x < OW; x += 2) {
+        const i = (y * OW + x) * 4; if (d[i + 3] < 128) continue;
+        if ((Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2])) / 765 < .18) continue;
+        let col = [d[i], d[i + 1], d[i + 2]];
+        const lum = (col[0] * .299 + col[1] * .587 + col[2] * .114) / 255;
+        if (lum < .5) { const k = (.5 - lum) / .5 * .8; col = col.map(v => v + (235 - v) * k); }   // lift dark ink so it glows on the dark band
+        pts.push([x / OW - .5, y / OH - .5, col]);
       }
-      tile.w = w; tile.h = h;
+      for (let k = pts.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pts[k], pts[j]] = [pts[j], pts[k]]; }
+      const out = Array.from({ length: N }, (_, k) => pts[k % pts.length]);
+      return out.sort((a, b) => a[0] - b[0]);   // left to right, so each morph sweeps across
     }
-    function draw(tile) {
-      const { ctx, t } = tile, e = t * t * (3 - 2 * t);
-      ctx.clearRect(0, 0, tile.w, tile.h);
-      tile.img.style.opacity = e;
-      if (e > .98) return;
-      ctx.globalAlpha = 1 - e;
-      for (const [x, y, k, col] of tile.dots) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, STEP * .5 * (.35 + .65 * k) * (1 + e * .6), 0, 6.283); ctx.fill(); }
-      ctx.globalAlpha = 1;
-    }
-    let running = false;
-    function frame() {
+    function resize() { const dpr = Math.min(devicePixelRatio || 1, 2); W = band.clientWidth; H = band.clientHeight; canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function progress() { const r = reel.getBoundingClientRect(), total = r.height - innerHeight; return Math.min(Math.max(-r.top / total, 0), 1) * (shapes.length - 1); }
+
+    function frame(now) {
       if (!running) return;
-      const vh = innerHeight, focus = vh * .5, band = Math.max(70, vh * .09);
-      for (const [n, tile] of tiles.entries()) {
-        const r = tile.li.getBoundingClientRect(), col = n % 2;
-        const dist = Math.abs(r.top + r.height / 2 + col * band * .9 - focus);
-        const goal = 1 - Math.min(1, Math.max(0, (dist - band * .35) / band));
-        const nt = tile.t + (goal - tile.t) * .18;
-        if (Math.abs(nt - tile.t) > .001 || !tile.drawn) { tile.t = nt; draw(tile); tile.drawn = true; }
+      const time = (now - t0) / 1000, target = progress();
+      sp = sp === null || reduce ? target : sp + (target - sp) * .09;
+      const i = Math.min(Math.floor(sp), shapes.length - 2);
+      let f = Math.min(Math.max((sp - i - .15) / .7, 0), 1); if (reduce) f = f < .5 ? 0 : 1;
+      const A = shapes[i], B = shapes[i + 1];
+      const fitW = Math.min(W * .8, 860, (H - 80) * OW / OH), cx = W / 2, cy = (H - 40) / 2;
+      ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < N; k++) {
+        const q = parts[k], pa = A[k], pb = B[k];
+        const e = ease(Math.min(Math.max((f - q.delay) / .8, 0), 1)), arc = Math.sin(e * Math.PI);
+        let x = pa[0] + (pb[0] - pa[0]) * e - arc * q.sweep, y = pa[1] + (pb[1] - pa[1]) * e + arc * q.lift;
+        if (!reduce) { x += Math.sin(time * q.sp + q.ph) * .004; y += Math.cos(time * q.sp * 1.3 + q.ph) * .01; }
+        const c = [0, 1, 2].map(j => pa[2][j] + (pb[2][j] - pa[2][j]) * e | 0);
+        const tw = reduce ? 1 : .75 + .25 * Math.sin(time * q.tw + q.ph);
+        const px = cx + x * fitW, py = cy + y * fitW * OH / OW, r = q.size * tw;
+        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},.14)`; ctx.beginPath(); ctx.arc(px, py, r * 2.6, 0, 6.283); ctx.fill();
+        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},.95)`; ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
       }
+      ctx.globalCompositeOperation = 'source-over';
+      // slide the name strip so the current event sits in the middle
+      const a = names[i], b = names[i + 1], ax = a.offsetLeft + a.offsetWidth / 2, bx = b.offsetLeft + b.offsetWidth / 2;
+      strip.style.transform = `translateX(${W / 2 - (ax + (bx - ax) * ease(f))}px)`;
+      const on = Math.round(i + f); names.forEach((n, k) => n.classList.toggle('on', k === on));
       requestAnimationFrame(frame);
     }
-    tiles.forEach(t => t.img.loading = 'eager');
-    const ready = tiles.map(t => t.img.decode ? t.img.decode().catch(() => {}) : Promise.resolve());
-    Promise.all(ready).then(() => {
-      tiles.forEach(build);
-      addEventListener('resize', () => tiles.forEach(t => { build(t); t.drawn = false; }));
-      new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '100px' }).observe(document.querySelector('.logos'));
+    const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = src; });
+    Promise.all(names.map(n => load(n.dataset.logo))).then(imgs => {
+      shapes = imgs.map(sample);
+      parts = Array.from({ length: N }, () => ({ delay: rnd(0, .2), sweep: rnd(.05, .22), lift: rnd(-.25, .25), size: rnd(1.1, 2.2) * (innerWidth < 760 ? .85 : 1), sp: rnd(.5, 1.4), tw: rnd(1.5, 4), ph: rnd(0, 6.283) }));
+      resize(); addEventListener('resize', resize);
+      new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '100px' }).observe(reel);
     });
   })();
   </script>
