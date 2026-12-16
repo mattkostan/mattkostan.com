@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Matt Kostan | Founder of ProductPinion</title>
-  <meta name="description" content="Matt Kostan is the founder of ProductPinion. This is his personal site.">
+  <title>Matt Kostan | Founder of ProductPinion, ecommerce speaker</title>
+  <meta name="description" content="Matt Kostan is the founder of ProductPinion and a speaker at Amazon and ecommerce conferences. He's built three seven figure brands and helped grow inFlow to over $15M ARR.">
   <link rel="canonical" href="https://mattkostan.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#d30f2f">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Matt Kostan">
-  <meta property="og:description" content="Founder of ProductPinion.">
+  <meta property="og:description" content="Founder of ProductPinion. Speaker. Builder of brands shaped by real shopper feedback.">
   <meta property="og:url" content="https://mattkostan.com/">
   <meta property="og:image" content="https://mattkostan.com/assets/stage-poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,29 +22,89 @@
     "@type": "Person",
     "name": "Matt Kostan",
     "url": "https://mattkostan.com/",
-    "jobTitle": "Founder",
-    "image": "https://mattkostan.com/assets/stage-poster.jpg",
-    "worksFor": { "@type": "Organization", "name": "ProductPinion", "url": "https://productpinion.com" }
+    "image": "https://mattkostan.com/assets/photos/headshot.jpg",
+    "jobTitle": "CEO and Co-founder",
+    "worksFor": { "@type": "Organization", "name": "ProductPinion", "url": "https://productpinion.com" },
+    "homeLocation": { "@type": "Place", "name": "Toronto, Ontario, Canada" },
+    "sameAs": ["https://www.linkedin.com/in/mattkostan", "https://productpinion.com/about"],
+    "knowsAbout": ["Amazon selling", "Consumer testing", "Ecommerce marketing", "Kickstarter", "Brand building"]
   }
   </script>
   <style>
-    :root { --bg:#faf9f7; --fg:#1a1a1a; --muted:#6b6b6b; --accent:#2b5fd9; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#111; --fg:#eee; --muted:#9a9a9a; --accent:#7aa2ff; } }
+    @font-face { font-family:"Archivo"; src:url(/assets/fonts/archivo.woff2) format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
+    :root { --red:#d30f2f; --red-deep:#a10a23; --navy:#0e2a47; --sky:#dce8f5; --peach:#f6b9a3; --paper:#ffffff; --measure:38rem; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
-    main { max-width:640px; margin:0 auto; padding:96px 24px; }
-    h1 { font-size:2.4rem; line-height:1.1; margin:0 0 8px; letter-spacing:-0.02em; }
-    .role { color:var(--muted); margin:0 0 40px; }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    .links { display:flex; gap:20px; flex-wrap:wrap; margin-top:40px; }
-    .hero { position:relative; height:min(72vh,640px); overflow:hidden; background:#0b1a33; }
+    html { -webkit-text-size-adjust:100%; }
+    body { margin:0; background:var(--paper); color:var(--navy); font-family:"Archivo", system-ui, sans-serif; font-size:clamp(1.0625rem, 0.4vw + 1rem, 1.1875rem); line-height:1.6; }
+    img, video { display:block; max-width:100%; }
+    a { color:inherit; text-decoration-thickness:1px; text-underline-offset:0.2em; }
+    a:hover { text-decoration-thickness:2px; }
+    :focus-visible { outline:3px solid var(--peach); outline-offset:3px; }
+    .wrap { width:min(100% - 3rem, 72rem); margin-inline:auto; }
+
+    .hero { position:relative; min-height:min(92svh, 860px); display:flex; align-items:flex-end; overflow:hidden; background:var(--navy) url(/assets/stage-poster.jpg) center/cover; color:#fff; }
     .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-    .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,.65)); }
-    .hero h1 { position:absolute; z-index:1; left:0; right:0; bottom:32px; max-width:640px; margin:0 auto; padding:0 24px; color:#fff; font-size:clamp(2.4rem,7vw,4rem); }
-    main { padding-top:48px; }
-    @media (prefers-reduced-motion: reduce) { .hero video { display:none; } .hero { background:#0b1a33 url(/assets/stage-poster.jpg) center/cover; } }
-    footer { color:var(--muted); font-size:14px; margin-top:96px; }
+    .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(14,42,71,.92) 0%, rgba(14,42,71,.35) 45%, rgba(14,42,71,0) 70%); }
+    .hero .wrap { position:relative; z-index:1; padding-bottom:clamp(2rem, 6vw, 4.5rem); }
+    .hero h1 { margin:0; font-weight:850; font-stretch:125%; text-transform:uppercase; line-height:.86; letter-spacing:-0.01em; font-size:clamp(3.4rem, 13.5vw, 11.5rem); }
+    .hero h1 span { display:block; }
+    .hero p { margin:1.25rem 0 0; max-width:34rem; font-size:clamp(1.125rem, 1vw + 0.9rem, 1.4rem); line-height:1.45; }
+    .hero h1 span, .hero p { animation:rise .9s cubic-bezier(.2,.7,.2,1) both; }
+    .hero h1 span:nth-child(2) { animation-delay:.08s; }
+    .hero p { animation-delay:.22s; }
+    @keyframes rise { from { opacity:0; transform:translateY(0.35em); } }
+
+    .about { background:var(--red); color:#fff; }
+    .about .wrap { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(2rem, 5vw, 5rem); align-items:end; }
+    .about picture img { width:100%; height:auto; }
+    .about .text { padding-block:clamp(3rem, 8vw, 7rem); max-width:var(--measure); }
+    .about p { margin:0 0 1em; }
+    .about a { color:#fff; }
+
+    h2 { margin:0 0 2.5rem; font-weight:800; font-stretch:112%; font-size:clamp(1.9rem, 2.4vw + 1rem, 3rem); line-height:1.05; letter-spacing:-0.01em; }
+    .about h2 { margin-bottom:1.25rem; }
+
+    .record { padding-block:clamp(4rem, 9vw, 8rem); }
+    .record ul { list-style:none; margin:0; padding:0; border-top:2px solid var(--navy); }
+    .record li { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:1.5rem; padding:1.6rem 0; border-bottom:1px solid rgba(14,42,71,.2); align-items:baseline; }
+    .record b { font-weight:850; font-stretch:115%; white-space:nowrap; font-size:clamp(1.9rem, 2.2vw + 1rem, 3rem); line-height:1; color:var(--red); }
+    .record li p { margin:0; max-width:var(--measure); }
+
+    .speaking { background:var(--sky); padding-block:clamp(4rem, 9vw, 8rem); }
+    .speaking .wrap { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:clamp(2rem, 5vw, 5rem); }
+    .speaking .intro { max-width:var(--measure); margin:0 0 2rem; }
+    .talks { width:100%; border-collapse:collapse; }
+    .talks td { padding:0.9rem 0; border-top:1px solid rgba(14,42,71,.2); vertical-align:top; }
+    .talks td:first-child { width:4.5rem; font-weight:700; font-variant-numeric:tabular-nums; }
+    .talks .event { font-weight:700; display:block; }
+    .talks .title { display:block; }
+    .speaking figure { margin:0; align-self:start; position:sticky; top:2rem; }
+    .speaking figure img { width:100%; height:auto; }
+    .btn { display:inline-block; margin-top:2rem; padding:0.9rem 1.4rem; background:var(--red); color:#fff; text-decoration:none; font-weight:700; font-stretch:110%; }
+    .btn:hover { background:var(--red-deep); }
+
+    .listen { padding-block:clamp(4rem, 9vw, 8rem); }
+    .listen ul { list-style:none; margin:0; padding:0; columns:2 20rem; column-gap:3rem; }
+    .listen li { break-inside:avoid; padding:0.9rem 0; border-top:1px solid rgba(14,42,71,.2); }
+    .listen li a { font-weight:700; text-decoration:none; display:block; }
+    .listen li a:hover { color:var(--red); }
+    .listen li span { display:block; font-size:0.95em; opacity:.8; }
+
+    footer { background:var(--navy); color:#fff; padding-block:3rem; }
+    footer .wrap { display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:space-between; align-items:center; }
+    footer nav { display:flex; gap:1.5rem; flex-wrap:wrap; }
+
+    @media (max-width: 760px) {
+      .about .wrap, .speaking .wrap { grid-template-columns:1fr; }
+      .about picture { order:2; margin-inline:-1.5rem; }
+      .about .text { padding-bottom:0; }
+      .record li { grid-template-columns:1fr; gap:0.4rem; }
+      .speaking figure { position:static; order:-1; max-width:16rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero video { display:none; }
+      .hero h1 span, .hero p { animation:none; }
+    }
   </style>
 </head>
 <body>
@@ -50,15 +112,87 @@
     <video autoplay muted loop playsinline preload="metadata" poster="/assets/stage-poster.jpg" aria-label="Matt Kostan speaking on stage">
       <source src="/assets/stage.mp4" type="video/mp4">
     </video>
-    <h1>Matt Kostan</h1>
-  </header>
-  <main>
-    <p class="role">Founder of <a href="https://productpinion.com">ProductPinion</a></p>
-    <p>Bio coming soon.</p>
-    <div class="links">
-      <a href="https://productpinion.com">ProductPinion</a>
+    <div class="wrap">
+      <h1><span>Matt</span><span>Kostan</span></h1>
+      <p>I build brands by asking real shoppers what they think, then doing what they say. Now I help hundreds of brands do the same at ProductPinion.</p>
     </div>
-    <footer>&copy; 2026 Matt Kostan</footer>
+  </header>
+
+  <main>
+    <section class="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <picture>
+          <source srcset="/assets/photos/portrait.webp" type="image/webp">
+          <img src="/assets/photos/portrait.jpg" width="1000" height="1250" alt="Matt Kostan in a red shirt, sitting against a red barn wall" loading="lazy">
+        </picture>
+        <div class="text">
+          <h2 id="about-h">Let the shoppers decide</h2>
+          <p>I've sold on Amazon and Kickstarter for years, and one thing has worked every single time. Stop guessing and let the data make the call.</p>
+          <p>So I built <a href="https://productpinion.com">ProductPinion</a> with my cofounder Andri Sadlak. It puts your images, A+ content, packaging, pricing and titles in front of real Amazon shoppers, so you hear exactly why people buy (or don't) before you spend a dollar on ads.</p>
+          <p>I'm based in Toronto. When I'm not on a stage or deep in the data, I'm with my family or somewhere new. 34 countries and counting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="record wrap" aria-labelledby="record-h">
+      <h2 id="record-h">What I've built</h2>
+      <ul>
+        <li><b>$15M+</b><p>ARR at inFlow, a bootstrapped B2B inventory software company I helped grow from a few hundred thousand a year, running marketing and partnerships.</p></li>
+        <li><b>3 brands</b><p>built from scratch to seven figures, each in a completely different category.</p></li>
+        <li><b>8 Kickstarters</b><p>launched successfully, using backer feedback to shape the product before it shipped.</p></li>
+        <li><b>Groupon</b><p>One of the largest physical goods distributors for Groupon Canada, which meant split testing deals in almost every product category.</p></li>
+        <li><b>Dream 100</b><p>Named to Kevin King's Dream 100, his list of the people to follow in the Amazon space.</p></li>
+      </ul>
+    </section>
+
+    <section class="speaking" aria-labelledby="speaking-h">
+      <div class="wrap">
+        <div>
+          <h2 id="speaking-h">On stage</h2>
+          <p class="intro">I speak at Amazon and ecommerce conferences around the world, from small workshops to rooms of thousands. Every talk is built on real tests and real numbers, never theory.</p>
+          <table class="talks">
+            <tbody>
+              <tr><td>2026</td><td><span class="event">Seller Sessions Live</span><span class="title">AI Powered Consumer Testing</span></td></tr>
+              <tr><td>2026</td><td><span class="event">Seller Strategy Summit</span><span class="title">Customer Led Growth. Stop guessing and let real shoppers build your roadmap</span></td></tr>
+              <tr><td>2025</td><td><span class="event">Amazon Biznes Know How, Poland</span><span class="title">Clicks and Conversion workshop with live shopper feedback</span></td></tr>
+              <tr><td>2024</td><td><span class="event">ASGTG AI</span><span class="title">4 Insanely Practical AI Strategies for Amazon Sellers</span></td></tr>
+              <tr><td>2024</td><td><span class="event">Billion Dollar Seller Summit</span><span class="title">Skyrocket Sales with Amazon Testing SOP Secrets</span></td></tr>
+              <tr><td>2024</td><td><span class="event">Online Seller Cruise</span></td></tr>
+              <tr><td>2019</td><td><span class="event">SellerCon</span></td></tr>
+            </tbody>
+          </table>
+          <a class="btn" href="https://www.linkedin.com/in/mattkostan">Ask me to speak at your event</a>
+        </div>
+        <figure>
+          <picture>
+            <source srcset="/assets/photos/full.webp" type="image/webp">
+            <img src="/assets/photos/full.jpg" width="900" height="1350" alt="Matt Kostan standing with arms crossed" loading="lazy">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <section class="listen wrap" aria-labelledby="listen-h">
+      <h2 id="listen-h">Listen in</h2>
+      <ul>
+        <li><a href="https://www.ampmpodcast.com/ridiculously-easy-and-proven-ways-to-capture-attention-on-amazon-and-sell-more-with-matt-kostan/">AM/PM Podcast with Kevin King</a><span>Ridiculously easy ways to capture attention on Amazon</span></li>
+        <li><a href="https://ecommbreakthrough.com/the-best-hacks-for-boosting-your-amazon-sales-and-organic-ranking-with-matt-kostan/">Ecomm Breakthrough with Josh Hadley</a><span>Hacks for boosting Amazon sales and organic ranking</span></li>
+        <li><a href="https://sellersessions.libsyn.com/in-depth-with-7-figure-amazon-seller-matt-kostan">Seller Sessions</a><span>In depth with a seven figure Amazon seller</span></li>
+        <li><a href="https://zeno.fm/podcast/the-launch-lab/episodes/stop-guessing-start-testing-why-data-driven-decisions-win-on-amazon-with-matt-kostan/">The Launch Lab with Colin Raja</a><span>Stop guessing, start testing</span></li>
+        <li><a href="https://lunchwithnorm.com/amazon-fba-shopper-insights-ep-321/">Lunch with Norm</a><span>Amazon FBA shopper insights</span></li>
+        <li><a href="https://ecombalance.com/matt-kostan-productpinion/">eComBalance</a><span>Partner spotlight interview</span></li>
+      </ul>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Matt Kostan</span>
+      <nav aria-label="Elsewhere">
+        <a href="https://www.linkedin.com/in/mattkostan">LinkedIn</a>
+        <a href="https://productpinion.com">ProductPinion</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
