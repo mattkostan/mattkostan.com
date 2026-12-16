@@ -75,7 +75,16 @@
     .about h2 { margin-bottom:1.25rem; }
 
     .story { position:relative; background:var(--ink); color:#fff; clip-path:inset(0); }
-    .story canvas { position:sticky; top:0; display:block; width:100%; height:100vh; height:100svh; margin-bottom:-100vh; margin-bottom:-100svh; }
+    .story .stage { position:sticky; top:0; height:100vh; height:100svh; margin-bottom:-100vh; margin-bottom:-100svh; }
+    .story canvas { display:block; width:100%; height:100%; }
+    .story .names { position:absolute; left:0; right:0; bottom:8vh; overflow:hidden; opacity:0; transition:opacity .5s; pointer-events:none; }
+    .story .names.show { opacity:1; }
+    .story .names p { margin:0 0 .9rem; text-align:center; font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--pp-blue); }
+    .story .names ol { display:flex; gap:3rem; width:max-content; margin:0; padding:0 50vw; list-style:none; white-space:nowrap; will-change:transform; }
+    .story .names li { flex:none; color:rgba(255,255,255,.35); font-weight:600; transition:color .3s; }
+    .story .names li.on { color:#fff; }
+    .story .step.logo { min-height:70vh; min-height:70svh; }
+    .story .step.logo:last-child { min-height:100vh; min-height:100svh; }
     .story .steps { position:relative; z-index:1; }
     .story .step { min-height:100vh; min-height:100svh; display:flex; align-items:center; }
     .story .step:first-child { align-items:flex-start; padding-top:12vh; }
@@ -87,13 +96,6 @@
     .speaking { background:var(--sky); padding-block:clamp(4rem, 9vw, 8rem); }
     .speaking .wrap { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:clamp(2rem, 5vw, 5rem); }
     .speaking .intro { max-width:var(--measure); margin:0 0 2rem; }
-    .reel { position:relative; height:calc(var(--n) * 42vh + 100vh); margin:calc(-1 * clamp(4rem, 9vw, 8rem)) 0 clamp(2rem, 5vw, 4rem); }
-    .reel-stage { position:sticky; top:0; height:100vh; height:100svh; display:flex; align-items:center; }
-    .reel-band { position:relative; width:100%; height:min(62vh, 460px); background:var(--ink); overflow:hidden; }
-    .reel-band canvas { position:absolute; inset:0; width:100%; height:100%; }
-    .reel-names { position:absolute; left:0; bottom:1.4rem; display:flex; gap:3rem; margin:0; padding:0 50vw; list-style:none; white-space:nowrap; will-change:transform; }
-    .reel-names li { color:rgba(255,255,255,.35); font-weight:600; transition:color .3s; }
-    .reel-names li.on { color:#fff; }
     .speaking figure { margin:0; align-self:start; position:sticky; top:2rem; }
     .speaking figure img { width:100%; height:auto; }
     .btn { display:inline-block; margin-top:2rem; padding:0.9rem 1.4rem; background:var(--red); color:#fff; text-decoration:none; font-weight:700; }
@@ -157,7 +159,20 @@
     </section>
 
     <section class="story" aria-labelledby="story-h">
-      <canvas id="story-canvas" aria-hidden="true"></canvas>
+      <div class="stage">
+        <canvas id="story-canvas" aria-hidden="true"></canvas>
+        <div class="names">
+          <p>Where I've spoken</p>
+          <ol aria-label="Events I've spoken at">
+            <li>Seller Sessions Live</li>
+            <li>Billion Dollar Seller Summit</li>
+            <li>Prosper Show</li>
+            <li>Amazon Seller Group</li>
+            <li>SellerCon</li>
+            <li>Global Sellers, Poland</li>
+          </ol>
+        </div>
+      </div>
       <div class="steps wrap">
         <div class="step" data-shape="face"><div class="card"><h2 id="story-h">Every win started with one question</h2><p>Why do people actually buy? I've been chasing the answer for my whole career. Here's where it took me.</p></div></div>
         <div class="step" data-shape="arr"><div class="card"><b>$15M+ ARR</b><p>At inFlow, a bootstrapped B2B inventory software company, I ran marketing and partnerships and helped take it from a few hundred thousand a year to over $15M.</p></div></div>
@@ -166,25 +181,16 @@
         <div class="step" data-shape="eight"><div class="card"><b>8 Kickstarters</b><p>Launched successfully. Backers told me what to build, and I built it.</p></div></div>
         <div class="step" data-shape="award"><div class="card"><b>Dream 100</b><p>Named a Billion Dollar Sellers Dream 100 member, Kevin King's list of the people to follow in the Amazon space.</p></div></div>
         <div class="step pp" data-shape="pp"><div class="card"><b>ProductPinion</b><p>So I built the tool I always wanted. Real shoppers, real feedback, before you spend a dollar. Now hundreds of brands use it to find out why people buy.</p></div></div>
+        <div class="step logo" data-logo="/assets/logos/seller-sessions.png"></div>
+        <div class="step logo" data-logo="/assets/logos/billion-dollar-seller-summit.png"></div>
+        <div class="step logo" data-logo="/assets/logos/prosper.png"></div>
+        <div class="step logo" data-logo="/assets/logos/asgtg.png"></div>
+        <div class="step logo" data-logo="/assets/logos/sellercon-amazing.png"></div>
+        <div class="step logo" data-logo="/assets/logos/global-sellers.png"></div>
       </div>
     </section>
 
     <section class="speaking" aria-labelledby="speaking-h">
-      <div class="reel" style="--n:6">
-        <div class="reel-stage">
-          <div class="reel-band">
-            <canvas id="reel-canvas" aria-hidden="true"></canvas>
-            <ol class="reel-names" aria-label="Events I've spoken at">
-              <li data-logo="/assets/logos/seller-sessions.png">Seller Sessions Live</li>
-              <li data-logo="/assets/logos/billion-dollar-seller-summit.png">Billion Dollar Seller Summit</li>
-              <li data-logo="/assets/logos/prosper.png">Prosper Show</li>
-              <li data-logo="/assets/logos/asgtg.png">Amazon Seller Group</li>
-              <li data-logo="/assets/logos/sellercon-amazing.png">SellerCon</li>
-              <li data-logo="/assets/logos/global-sellers.png">Global Sellers, Poland</li>
-            </ol>
-          </div>
-        </div>
-      </div>
       <div class="wrap">
         <div>
           <h2 id="speaking-h">On stage</h2>
@@ -227,40 +233,56 @@
     const canvas = document.getElementById('story-canvas');
     const section = canvas.closest('.story');
     const steps = [...section.querySelectorAll('.step')];
+    const namesBox = section.querySelector('.names'), strip = namesBox.querySelector('ol'), names = [...strip.children];
     const ctx = canvas.getContext('2d');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const N = innerWidth < 760 ? 2600 : 4400;
-    const RED = [211, 15, 47], PEACH = [246, 185, 163], BLUE = [9, 197, 237], GREEN = [103, 249, 169], WHITE = [235, 240, 255];
-    let W = 0, H = 0, dpr = 1, shapes = {}, order = steps.map(s => s.dataset.shape), parts = [];
+    const small = innerWidth < 760, N = small ? 3400 : 6000;
+    const RED = [211, 15, 47], PEACH = [246, 185, 163], WHITE = [235, 240, 255];
+    const OW = 720, OH = 300;
+    let W = 0, H = 0, dpr = 1, shapes = [], parts = [], centers = [], logoStart = steps.findIndex(s => s.classList.contains('logo'));
     const rnd = (a, b) => a + Math.random() * (b - a);
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
 
-    // sample N points from a drawing callback on an offscreen square canvas
-    function sample(draw, opts = {}) {
-      const S = 360, c = document.createElement('canvas'); c.width = c.height = S;
-      const g = c.getContext('2d', { willReadFrequently: true }); draw(g, S);
-      const d = g.getImageData(0, 0, S, S).data, pts = [];
-      const step = opts.step || 3;
-      for (let y = 0; y < S; y += step) for (let x = 0; x < S; x += step) {
-        const i = (y * S + x) * 4; if (d[i + 3] > 128) pts.push([x / S - .5, y / S - .5, d[i], d[i + 1], d[i + 2]]);
+    // pick n candidates on an even grid so letters read as clean halftone instead of fuzz
+    // candidates are [x, y, ...] in units where one source pixel = u
+    function gridPick(c, n, u) {
+      if (!c.length || n <= 0) return [];
+      let g = Math.sqrt(c.length / n), out = [];
+      for (let tries = 0; tries < 6; tries++) {
+        const seen = new Set(); out = [];
+        const gu = g * u;
+        for (const p of c) { const key = Math.floor(p[0] / gu + 5000) * 100000 + Math.floor(p[1] / gu + 5000); if (!seen.has(key)) { seen.add(key); out.push(p); } }
+        if (out.length > n * 1.03) g *= Math.sqrt(out.length / n) * 1.01; else if (out.length < n * .9 && tries < 5) g *= Math.sqrt(out.length / n) * .99; else break;
       }
-      for (let k = pts.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pts[k], pts[j]] = [pts[j], pts[k]]; }
-      const out = [];
-      for (let k = 0; k < N; k++) out.push(pts.length ? pts[k % pts.length] : [rnd(-.5, .5), rnd(-.5, .5), 255, 255, 255]);
+      shuffle(out);
+      if (out.length > n) out.length = n;
+      const base = out.length;
+      while (out.length < n) out.push(out[Math.floor(Math.random() * base)]);
       return out;
     }
-    const ring = (n, r, cx = 0, cy = 0) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
 
-    function buildShapes(faceImg, ppImg, awardImg) {
-      // face: keep skin and hair, drop the red wall and shirt (low green channel)
-      shapes.face = sample((g, S) => {
-        g.drawImage(faceImg, 0, 0, S, S);
+    function canvasOf(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; }
+
+    // story shapes live in a square, logos in a wide box. each point is [x, y, lum, r, g, b]
+    function fromDraw(draw, color, S = 360) {
+      const [, g] = canvasOf(S, S); draw(g, S);
+      const d = g.getImageData(0, 0, S, S).data, c = [];
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const i = (y * S + x) * 4; if (d[i + 3] > 128) c.push([x / S - .5, y / S - .5, d[i], d[i + 1], d[i + 2]]); }
+      return gridPick(c, N, 1 / S).map(p => color(p));
+    }
+
+    function face(img) {
+      const S = 360;
+      return fromDraw((g) => {
+        g.drawImage(img, 0, 0, S, S);
         const id = g.getImageData(0, 0, S, S), d = id.data;
         for (let i = 0; i < d.length; i += 4) {
           const px = (i / 4) % S / S - .5, py = Math.floor(i / 4 / S) / S - .4;
           if (d[i + 1] < 55 || d[i] - d[i + 1] > 120 || (px * px) / .09 + (py * py) / .2 > 1) d[i + 3] = 0;
         }
-        // drop stragglers: keep only pixels sitting in a dense patch of face (kills the wall nail and paint flecks)
+        // drop stragglers: keep only pixels in a dense patch of face
         const on = new Uint8Array(S * S), R = 5;
         for (let k = 0; k < S * S; k++) on[k] = d[k * 4 + 3] > 128 ? 1 : 0;
         const sum = new Uint32Array((S + 1) * (S + 1));
@@ -272,172 +294,171 @@
           if (n < (x1 - x0) * (y1 - y0) * .45) d[(y * S + x) * 4 + 3] = 0;
         }
         g.putImageData(id, 0, 0);
-      }, { step: 3 }).map(p => [p[0] * 1.15, p[1] * 1.15 - .02, (p[2] + p[3] + p[4]) / 765]);
-
-      shapes.arr = sample((g, S) => {
-        g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.font = `800 ${S * .27}px Poppins, sans-serif`; g.fillText('$15M', S / 2, S / 2);
-      }, { step: 2 }).map(p => [p[0] * 1.05, p[1] * 1.05, 1]);
-
-      // groupon: a grid of deals, a few lit up as winners
-      shapes.groupon = Array.from({ length: N }, (_, k) => {
-        const cols = 14, cell = k % 196, col = cell % cols, row = Math.floor(cell / cols);
-        const win = [17, 46, 88, 131, 160].includes(cell) ? 1 : 0;
-        return [(col - 6.5) * .062 + rnd(-.012, .012), (row - 6.5) * .062 + rnd(-.012, .012), win ? 1 : .35];
-      });
-
-      shapes.three = Array.from({ length: N }, (_, k) => {
-        const c = k % 3, cx = [-.3, 0, .3][c], cy = [.08, -.12, .08][c], r = Math.sqrt(Math.random()) * .16, a = Math.random() * 7;
-        return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, .6 + c * .2];
-      });
-
-      shapes.eight = Array.from({ length: N }, (_, k) => {
-        const c = k % 8, ca = c / 8 * Math.PI * 2 - Math.PI / 2, cx = Math.cos(ca) * .3, cy = Math.sin(ca) * .3;
-        const a = Math.random() * 7, r = .07 + rnd(-.012, .012);
-        return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, .8];
-      });
-
-      // award: brightness weighted, so the DREAM 100 center reads and the laurels stay lighter
-      shapes.award = (() => {
-        const S = 640, r = awardImg.width / awardImg.height, h = Math.round(S / r), c = document.createElement('canvas'); c.width = S; c.height = h;
-        const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(awardImg, 0, 0, S, h);
-        const d = g.getImageData(0, 0, S, h).data, pts = [];
-        for (let y = 0; y < h; y++) for (let x = 0; x < S; x++) { const al = d[(y * S + x) * 4 + 3] / 255; if (al < .12) continue; const ex = (x / S - .505) / .25, ey = (y / h - .45) / .3, inner = ex * ex + ey * ey < 1, nm = y / h > .84; if (Math.random() < Math.pow(al, 1.2) * (inner || nm ? 1 : .3)) pts.push([x / S - .5, (y - h / 2) / S, al]); }
-        for (let k = pts.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pts[k], pts[j]] = [pts[j], pts[k]]; }
-        return Array.from({ length: N }, (_, k) => { const p = pts[k % pts.length]; return [p[0] * 1.25, p[1] * 1.25 + .02, p[2]]; });
-      })();
-
-      shapes.pp = sample((g, S) => { g.imageSmoothingQuality = 'high'; g.drawImage(ppImg, S * .1, S * .1, S * .8, S * .8); }, { step: 2 })
-        .map(p => [p[0], p[1], 1, p[2], p[3], p[4]]);
-      for (const k in shapes) shapes[k].sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
+      }, p => { const l = (p[2] + p[3] + p[4]) / 765; return [p[0] * 1.15, p[1] * 1.15 - .02, l, ...mix(RED, PEACH, l)]; }, S);
     }
 
-    function colorFor(shape, p, k) {
-      if (shape === 'pp') return [p[3], p[4], p[5]];
-      if (shape === 'face') return mix(RED, PEACH, p[2]);
-      if (shape === 'award') return mix(PEACH, WHITE, .3 + p[2] * .7);
-      return mix(RED, WHITE, p[2] * .7);
-    }
-    const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-
-    function resize() {
-      dpr = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function progress() {
-      const r = section.getBoundingClientRect(), total = r.height - innerHeight;
-      const raw = Math.min(Math.max(-r.top / total, 0), 1) * (steps.length - 1);
-      return raw;
-    }
-
-    let t0 = performance.now(), running = false, sp = null;
-    function frame(now) {
-      if (!running) return;
-      const time = (now - t0) / 1000, target = progress();
-      sp = sp === null || reduce ? target : sp + (target - sp) * .07;
-      const pr = sp, i = Math.min(Math.floor(pr), steps.length - 2);
-      let f = pr - i;
-      // hold each shape for a beat, then travel
-      f = Math.min(Math.max((f - .12) / .76, 0), 1);
-      if (reduce) f = f < .5 ? 0 : 1;
-      const A = shapes[order[i]], B = shapes[order[i + 1]], nA = order[i], nB = order[i + 1];
-      const wide = W > 760, cx = wide ? W * .64 : W / 2, cy = wide ? H / 2 : H * .38, scale = Math.min(wide ? W * .5 : W * .95, H * .78);
-      ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
-      for (let k = 0; k < N; k++) {
-        const pa = A[k], pb = B[k], q = parts[k];
-        const d = Math.min(Math.max((f - q.delay) / (1 - .18), 0), 1), e = ease(d);
-        const swirl = Math.sin(e * Math.PI) * q.swirl;
-        let x = pa[0] + (pb[0] - pa[0]) * e + Math.cos(q.ang) * swirl;
-        let y = pa[1] + (pb[1] - pa[1]) * e + Math.sin(q.ang) * swirl;
-        if (!reduce) { x += Math.sin(time * q.sp + q.ph) * .0035; y += Math.cos(time * q.sp + q.ph) * .0035; }
-        const ca = colorFor(nA, pa, k), cb = colorFor(nB, pb, k), c = mix(ca, cb, e);
-        const lum = pa[2] + ((nB === 'pp' ? 1 : pb[2]) - pa[2]) * e;
-        const r = q.size * (.55 + lum * .75);
-        const px = cx + x * scale, py = cy + y * scale;
-        if (q.halo) { ctx.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},.12)`; ctx.beginPath(); ctx.arc(px, py, r * 3.2, 0, 6.283); ctx.fill(); }
-        ctx.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},.92)`;
-        ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
+    function award(img) {
+      // medallion from the real award, but the name is redrawn big so it reads
+      const S = 640, h = Math.round(S * img.height / img.width), hh = Math.round(h * 1.1);
+      const [, g] = canvasOf(S, hh);
+      g.drawImage(img, 0, 0, S, h);
+      g.clearRect(0, h * .885, S, hh);
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = `800 ${S * .085}px Poppins, sans-serif`; g.fillText('MATT KOSTAN', S / 2, h * .975);
+      const d = g.getImageData(0, 0, S, hh).data, inner = [], name = [], outer = [];
+      for (let y = 0; y < hh; y++) for (let x = 0; x < S; x++) {
+        const al = d[(y * S + x) * 4 + 3] / 255; if (al < .3) continue;
+        const p = [x / S - .5, (y - hh / 2) / S, al];
+        const ex = (x / S - .505) / .24, ey = (y / h - .45) / .28;
+        if (y > h * .885) name.push(p); else if (ex * ex + ey * ey < 1) inner.push(p); else if (al > .45) outer.push(p);
       }
-      ctx.globalCompositeOperation = 'source-over';
-      requestAnimationFrame(frame);
+      const pts = [...gridPick(inner, Math.round(N * .5), 1 / S), ...gridPick(name, Math.round(N * .2), 1 / S)];
+      pts.push(...gridPick(outer, N - pts.length, 1 / S));
+      return pts.map(p => { const nm = p[1] > (h * .885 - hh / 2) / S; const l = nm ? 1 : p[2]; return [p[0] * 1.2, p[1] * 1.2, l, ...(nm ? mix(PEACH, WHITE, .45) : mix(PEACH, WHITE, .25 + l * .75))]; });
     }
 
-    const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = src; });
-    Promise.all([load('/assets/photos/headshot.jpg'), load('/assets/pp-icon.png'), load('/assets/dream100-detail.png'), document.fonts.load('800 40px Poppins')]).then(([face, pp, award]) => {
-      parts = Array.from({ length: N }, () => ({ delay: rnd(0, .18), swirl: rnd(.01, .06), ang: rnd(0, 6.283), size: rnd(.7, 1.7) * (innerWidth < 760 ? .8 : 1), halo: Math.random() < .18, sp: rnd(.4, 1.2), ph: rnd(0, 6.283) }));
-      buildShapes(face, pp, award); resize();
-      new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '200px' }).observe(section);
-      addEventListener('resize', resize);
-    });
-  })();
-  </script>
-  <script>
-  (() => {
-    const reel = document.querySelector('.reel'), canvas = document.getElementById('reel-canvas'), band = canvas.parentElement;
-    const names = [...reel.querySelectorAll('.reel-names li')], strip = reel.querySelector('.reel-names');
-    const ctx = canvas.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const N = innerWidth < 760 ? 2200 : 3800, OW = 720, OH = 300;
-    const rnd = (a, b) => a + Math.random() * (b - a), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    let W = 0, H = 0, shapes = [], parts = [], sp = null, running = false, t0 = performance.now();
-
-    function sample(img) {
-      const c = document.createElement('canvas'); c.width = OW; c.height = OH;
-      const g = c.getContext('2d', { willReadFrequently: true });
+    function logo(img) {
+      const [, g] = canvasOf(OW, OH); g.imageSmoothingQuality = 'high';
       const r = Math.min(OW / img.naturalWidth, OH / img.naturalHeight), dw = img.naturalWidth * r, dh = img.naturalHeight * r;
       g.drawImage(img, (OW - dw) / 2, (OH - dh) / 2, dw, dh);
       const d = g.getImageData(0, 0, OW, OH).data;
       const bi = (Math.round((OH - dh) / 2 + 2) * OW + Math.round((OW - dw) / 2 + 2)) * 4, bg = [d[bi], d[bi + 1], d[bi + 2]];
-      const pts = [];
-      for (let y = 0; y < OH; y += 1) for (let x = 0; x < OW; x += 1) {
+      const c = [];
+      for (let y = 0; y < OH; y++) for (let x = 0; x < OW; x++) {
         const i = (y * OW + x) * 4; if (d[i + 3] < 128) continue;
-        if ((Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2])) / 765 < .18) continue;
+        if ((Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2])) / 765 < .2) continue;
         let col = [d[i], d[i + 1], d[i + 2]];
         const lum = (col[0] * .299 + col[1] * .587 + col[2] * .114) / 255;
-        if (lum < .5) { const k = (.5 - lum) / .5 * .8; col = col.map(v => v + (235 - v) * k); }   // lift dark ink so it glows on the dark band
-        pts.push([x / OW - .5, y / OH - .5, col]);
+        if (lum < .5) { const k = (.5 - lum) / .5 * .8; col = col.map(v => v + (235 - v) * k); }   // lift dark ink so it glows on navy
+        c.push([x / OW - .5, (y / OH - .5) * OH / OW, 1, ...col]);
       }
-      for (let k = pts.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pts[k], pts[j]] = [pts[j], pts[k]]; }
-      const out = Array.from({ length: N }, (_, k) => pts[k % pts.length]);
-      return out.sort((a, b) => a[0] - b[0]);   // left to right, so each morph sweeps across
+      return gridPick(c, N, 1 / OW).sort((a, b) => a[0] - b[0]);
     }
-    function resize() { const dpr = Math.min(devicePixelRatio || 1, 2); W = band.clientWidth; H = band.clientHeight; canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    function progress() { const r = reel.getBoundingClientRect(), total = r.height - innerHeight; return Math.min(Math.max(-r.top / total, 0), 1) * (shapes.length - 1); }
 
+    function buildStory(faceImg, ppImg, awardImg) {
+      const S = {};
+      S.face = face(faceImg);
+      S.arr = fromDraw((g, s) => { g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${s * .27}px Poppins, sans-serif`; g.fillText('$15M', s / 2, s / 2); },
+        p => [p[0] * 1.05, p[1] * 1.05, 1, ...mix(RED, WHITE, .7)]);
+      S.groupon = Array.from({ length: N }, (_, k) => {
+        const cols = 14, cell = k % 196, col = cell % cols, row = Math.floor(cell / cols), win = [17, 46, 88, 131, 160].includes(cell) ? 1 : .35;
+        return [(col - 6.5) * .062 + rnd(-.012, .012), (row - 6.5) * .062 + rnd(-.012, .012), win, ...mix(RED, WHITE, win * .7)];
+      });
+      S.three = Array.from({ length: N }, (_, k) => {
+        const c = k % 3, cx = [-.3, 0, .3][c], cy = [.08, -.12, .08][c], r = Math.sqrt(Math.random()) * .16, a = Math.random() * 7, l = .6 + c * .2;
+        return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, l, ...mix(RED, WHITE, l * .7)];
+      });
+      S.eight = Array.from({ length: N }, (_, k) => {
+        const c = k % 8, ca = c / 8 * Math.PI * 2 - Math.PI / 2, a = Math.random() * 7, r = .07 + rnd(-.012, .012);
+        return [Math.cos(ca) * .3 + Math.cos(a) * r, Math.sin(ca) * .3 + Math.sin(a) * r, .8, ...mix(RED, WHITE, .56)];
+      });
+      S.award = award(awardImg);
+      S.pp = fromDraw((g, s) => { g.imageSmoothingQuality = 'high'; g.drawImage(ppImg, s * .1, s * .1, s * .8, s * .8); }, p => [p[0], p[1], 1, p[2], p[3], p[4]]);
+      for (const k in S) S[k].sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
+      return S;
+    }
+
+    function layout(kind) {
+      const wide = W > 760;
+      if (kind === 'logo') { const s = Math.min(W * (wide ? .78 : .92), 940, H * .5 * OW / OH); return [W / 2, H * (wide ? .44 : .42), s]; }
+      return wide ? [W * .64, H / 2, Math.min(W * .5, H * .78)] : [W / 2, H * .38, Math.min(W * .95, H * .78)];
+    }
+
+    function resize() {
+      dpr = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      centers = steps.map(s => { const r = s.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
+    }
+
+    // which step the middle of the screen is on, as a float
+    function progress() {
+      const y = scrollY + innerHeight / 2;
+      if (y <= centers[0]) return 0;
+      for (let k = 0; k < centers.length - 1; k++) if (y < centers[k + 1]) return k + (y - centers[k]) / (centers[k + 1] - centers[k]);
+      return centers.length - 1;
+    }
+
+    let mx = -1e4, my = -1e4;
+    addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+    document.addEventListener('pointerleave', () => { mx = my = -1e4; });
+
+    let t0 = performance.now(), running = false, sp = null, lastOn = -1;
+    const dots = new Map(), halos = new Map();
     function frame(now) {
       if (!running) return;
       const time = (now - t0) / 1000, target = progress();
-      sp = sp === null || reduce ? target : sp + (target - sp) * .09;
-      const i = Math.min(Math.floor(sp), shapes.length - 2);
-      let f = Math.min(Math.max((sp - i - .15) / .7, 0), 1); if (reduce) f = f < .5 ? 0 : 1;
-      const A = shapes[i], B = shapes[i + 1];
-      const fitW = Math.min(W * .8, 860, (H - 80) * OW / OH), cx = W / 2, cy = (H - 40) / 2;
-      ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+      sp = sp === null || reduce ? target : sp + (target - sp) * .08;
+      const M = shapes.length, i = Math.min(Math.floor(sp), M - 2);
+      let f = Math.min(Math.max((sp - i - .12) / .76, 0), 1);
+      if (reduce) f = f < .5 ? 0 : 1;
+      const A = shapes[i], B = shapes[i + 1], LA = layout(A.kind), LB = layout(B.kind);
+      const unit = Math.min(W, H);
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
       for (let k = 0; k < N; k++) {
-        const q = parts[k], pa = A[k], pb = B[k];
+        const pa = A[k], pb = B[k], q = parts[k];
         const e = ease(Math.min(Math.max((f - q.delay) / .8, 0), 1)), arc = Math.sin(e * Math.PI);
-        let x = pa[0] + (pb[0] - pa[0]) * e - arc * q.sweep, y = pa[1] + (pb[1] - pa[1]) * e + arc * (q.lift + Math.sin((pa[0] + pb[0]) * 9 + time * 1.6) * .18);
-        if (!reduce) { x += Math.sin(time * q.sp + q.ph) * .004; y += Math.cos(time * q.sp * 1.3 + q.ph) * .01; }
-        const c = [0, 1, 2].map(j => pa[2][j] + (pb[2][j] - pa[2][j]) * e | 0);
-        const tw = reduce ? 1 : .75 + .25 * Math.sin(time * q.tw + q.ph);
-        const px = cx + x * fitW, py = cy + y * fitW * OH / OW, r = q.size * tw;
-        if (q.halo) { ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},.12)`; ctx.beginPath(); ctx.arc(px, py, r * 3.2, 0, 6.283); ctx.fill(); }
-        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},.95)`; ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
+        const ax = LA[0] + pa[0] * LA[2], ay = LA[1] + pa[1] * LA[2], bx = LB[0] + pb[0] * LB[2], by = LB[1] + pb[1] * LB[2];
+        // travel on a curved, wavy path so the swarm visibly flows between shapes
+        let x = ax + (bx - ax) * e + Math.cos(q.ang) * arc * q.swirl * unit;
+        let y = ay + (by - ay) * e + Math.sin(q.ang) * arc * q.swirl * unit + arc * Math.sin(x * .012 + time * 1.8) * unit * .05;
+        let shine = 0;
+        if (!reduce) {
+          // always moving: every dot orbits its spot, a few roam wide
+          x += Math.cos(time * q.sp + q.ph) * q.amp; y += Math.sin(time * q.sp * 1.13 + q.ph) * q.amp;
+          // a slow light sweep across the shape
+          const ph = ((x + y * .6) / (W + H) - time * .16) % 1, dd = (ph < 0 ? ph + 1 : ph) - .5;
+          shine = Math.exp(-dd * dd * 140);
+          // dots scatter from the cursor and drift back
+          const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
+          let tx = 0, ty = 0;
+          if (d2 < 12000) { const dd2 = Math.sqrt(d2) || 1, push = (1 - dd2 / 110) * 34; tx = dx / dd2 * push; ty = dy / dd2 * push; }
+          q.ox += (tx - q.ox) * .12; q.oy += (ty - q.oy) * .12; x += q.ox; y += q.oy;
+        }
+        const lum = pa[2] + (pb[2] - pa[2]) * e;
+        let r = pa[3] + (pb[3] - pa[3]) * e, g = pa[4] + (pb[4] - pa[4]) * e, b = pa[5] + (pb[5] - pa[5]) * e;
+        if (shine) { r += (255 - r) * shine * .6; g += (255 - g) * shine * .6; b += (255 - b) * shine * .6; }
+        const tw = reduce ? 1 : .78 + .22 * Math.sin(time * q.tw + q.ph);
+        const rad = q.size * (.6 + lum * .7) * tw * (1 + shine * .7) * .9;
+        // batch by quantized color so the canvas changes fill style a few hundred times a frame, not thousands
+        const key = ((r >> 4) << 9 | (g >> 4) << 5 | (b >> 4) << 1 | (q.roam ? 1 : 0));
+        let bk = dots.get(key); if (!bk) dots.set(key, bk = []); bk.push(x, y, rad);
+        if (q.halo || shine > .5) { const hk = key >> 1 << 1 | (shine > .5 ? 1 : 0); let hb = halos.get(hk); if (!hb) halos.set(hk, hb = []); hb.push(x, y, rad * 3.2); }
       }
+      const css = k => `${(k >> 9 & 15) * 17},${(k >> 5 & 15) * 17},${(k >> 1 & 15) * 17}`;
+      for (const [k, a] of halos) { ctx.fillStyle = `rgba(${css(k)},${k & 1 ? .2 : .1})`; ctx.beginPath(); for (let j = 0; j < a.length; j += 3) { ctx.moveTo(a[j] + a[j + 2], a[j + 1]); ctx.arc(a[j], a[j + 1], a[j + 2], 0, 6.283); } ctx.fill(); }
+      for (const [k, a] of dots) { ctx.fillStyle = `rgba(${css(k)},${k & 1 ? .6 : .95})`; ctx.beginPath(); for (let j = 0; j < a.length; j += 3) ctx.rect(a[j] - a[j + 2], a[j + 1] - a[j + 2], a[j + 2] * 2, a[j + 2] * 2); ctx.fill(); }
+      dots.clear(); halos.clear();
       ctx.globalCompositeOperation = 'source-over';
-      // slide the name strip so the current event sits in the middle
-      const a = names[i], b = names[i + 1], ax = a.offsetLeft + a.offsetWidth / 2, bx = b.offsetLeft + b.offsetWidth / 2;
-      strip.style.transform = `translateX(${W / 2 - (ax + (bx - ax) * ease(f))}px)`;
-      const on = Math.round(i + f); names.forEach((n, k) => n.classList.toggle('on', k === on));
+
+      // event names follow the logos
+      const li = sp - logoStart;
+      namesBox.classList.toggle('show', li > -.45);
+      if (li > -1) {
+        const a = Math.max(Math.min(Math.floor(li), names.length - 1), 0), b2 = Math.min(a + 1, names.length - 1), ff = Math.min(Math.max(li - a, 0), 1);
+        const na = names[a], nb = names[b2], xa = na.offsetLeft + na.offsetWidth / 2, xb = nb.offsetLeft + nb.offsetWidth / 2;
+        strip.style.transform = `translateX(${W / 2 - (xa + (xb - xa) * ease(Math.min(Math.max((ff - .12) / .76, 0), 1)))}px)`;
+        const on = Math.max(0, Math.min(Math.round(li), names.length - 1));
+        if (on !== lastOn) { names.forEach((n, k) => n.classList.toggle('on', k === on)); lastOn = on; }
+      }
       requestAnimationFrame(frame);
     }
+
     const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = src; });
-    Promise.all(names.map(n => load(n.dataset.logo))).then(imgs => {
-      shapes = imgs.map(sample);
-      parts = Array.from({ length: N }, () => ({ delay: rnd(0, .2), sweep: rnd(.05, .22), lift: rnd(-.12, .12), size: rnd(.6, 1.35) * (innerWidth < 760 ? .85 : 1), halo: Math.random() < .15, sp: rnd(.5, 1.4), tw: rnd(1.5, 4), ph: rnd(0, 6.283) }));
-      resize(); addEventListener('resize', resize);
-      new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '100px' }).observe(reel);
+    const logoSteps = steps.filter(s => s.dataset.logo);
+    Promise.all([load('/assets/photos/headshot.jpg'), load('/assets/pp-icon.png'), load('/assets/dream100-detail.png'), ...logoSteps.map(s => load(s.dataset.logo)), document.fonts.load('800 40px Poppins')]).then(([faceImg, ppImg, awardImg, ...rest]) => {
+      const logoImgs = rest.slice(0, logoSteps.length);
+      const S = buildStory(faceImg, ppImg, awardImg);
+      shapes = steps.map(s => { if (s.dataset.logo) { const sh = logo(logoImgs[logoSteps.indexOf(s)]); sh.kind = 'logo'; return sh; } const sh = S[s.dataset.shape]; sh.kind = 'story'; return sh; });
+      parts = Array.from({ length: N }, () => {
+        const roam = Math.random() < .09;
+        return { delay: rnd(0, .2), swirl: rnd(.02, .14), ang: rnd(0, 6.283), size: rnd(.6, 1.45) * (small ? .85 : 1), halo: Math.random() < .14,
+          sp: roam ? rnd(.25, .6) : rnd(.7, 1.8), amp: roam ? rnd(14, 40) : rnd(.4, 1.3), roam, tw: rnd(1.5, 4), ph: rnd(0, 6.283), ox: 0, oy: 0 };
+      });
+      resize();
+      new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '200px' }).observe(section);
+      addEventListener('resize', resize);
+      new ResizeObserver(() => resize()).observe(section);
     });
   })();
   </script>
