@@ -32,7 +32,7 @@
   </script>
   <style>
     @font-face { font-family:"Archivo"; src:url(/assets/fonts/archivo.woff2) format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
-    :root { --red:#d30f2f; --red-deep:#a10a23; --navy:#0e2a47; --sky:#dce8f5; --peach:#f6b9a3; --paper:#ffffff; --measure:38rem; }
+    :root { --red:#d30f2f; --red-deep:#a10a23; --navy:#0f1426; --sky:#dce8f5; --peach:#f6b9a3; --paper:#ffffff; --measure:38rem; }
     * { box-sizing:border-box; }
     html { -webkit-text-size-adjust:100%; }
     body { margin:0; background:var(--paper); color:var(--navy); font-family:"Archivo", system-ui, sans-serif; font-size:clamp(1.0625rem, 0.4vw + 1rem, 1.1875rem); line-height:1.6; }
@@ -44,7 +44,7 @@
 
     .hero { position:relative; min-height:min(92svh, 860px); display:flex; align-items:flex-end; overflow:hidden; background:var(--navy) url(/assets/stage-poster.jpg) center/cover; color:#fff; }
     .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-    .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(14,42,71,.92) 0%, rgba(14,42,71,.35) 45%, rgba(14,42,71,0) 70%); }
+    .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(15,20,38,.92) 0%, rgba(15,20,38,.35) 45%, rgba(15,20,38,0) 70%); }
     .hero .wrap { position:relative; z-index:1; padding-bottom:clamp(2rem, 6vw, 4.5rem); }
     .hero h1 { margin:0; font-weight:850; font-stretch:125%; text-transform:uppercase; line-height:.86; letter-spacing:-0.01em; font-size:clamp(3.4rem, 13.5vw, 11.5rem); }
     .hero h1 span { display:block; }
@@ -66,7 +66,7 @@
 
     .record { padding-block:clamp(4rem, 9vw, 8rem); }
     .record ul { list-style:none; margin:0; padding:0; border-top:2px solid var(--navy); }
-    .record li { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:1.5rem; padding:1.6rem 0; border-bottom:1px solid rgba(14,42,71,.2); align-items:baseline; }
+    .record li { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:1.5rem; padding:1.6rem 0; border-bottom:1px solid rgba(15,20,38,.2); align-items:baseline; }
     .record b { font-weight:850; font-stretch:115%; white-space:nowrap; font-size:clamp(1.9rem, 2.2vw + 1rem, 3rem); line-height:1; color:var(--red); }
     .record li p { margin:0; max-width:var(--measure); }
 
@@ -74,7 +74,7 @@
     .speaking .wrap { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:clamp(2rem, 5vw, 5rem); }
     .speaking .intro { max-width:var(--measure); margin:0 0 2rem; }
     .talks { width:100%; border-collapse:collapse; }
-    .talks td { padding:0.9rem 0; border-top:1px solid rgba(14,42,71,.2); vertical-align:top; }
+    .talks td { padding:0.9rem 0; border-top:1px solid rgba(15,20,38,.2); vertical-align:top; }
     .talks td:first-child { width:4.5rem; font-weight:700; font-variant-numeric:tabular-nums; }
     .talks .event { font-weight:700; display:block; }
     .talks .title { display:block; }
@@ -85,7 +85,7 @@
 
     .listen { padding-block:clamp(4rem, 9vw, 8rem); }
     .listen ul { list-style:none; margin:0; padding:0; columns:2 20rem; column-gap:3rem; }
-    .listen li { break-inside:avoid; padding:0.9rem 0; border-top:1px solid rgba(14,42,71,.2); }
+    .listen li { break-inside:avoid; padding:0.9rem 0; border-top:1px solid rgba(15,20,38,.2); }
     .listen li a { font-weight:700; text-decoration:none; display:block; }
     .listen li a:hover { color:var(--red); }
     .listen li span { display:block; font-size:0.95em; opacity:.8; }
