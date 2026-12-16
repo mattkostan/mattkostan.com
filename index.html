@@ -87,11 +87,11 @@
     .speaking { background:var(--sky); padding-block:clamp(4rem, 9vw, 8rem); }
     .speaking .wrap { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:clamp(2rem, 5vw, 5rem); }
     .speaking .intro { max-width:var(--measure); margin:0 0 2rem; }
-    .talks { width:100%; border-collapse:collapse; }
-    .talks td { padding:0.9rem 0; border-top:1px solid rgba(15,20,38,.2); vertical-align:top; }
-    .talks td:first-child { width:4.5rem; font-weight:700; font-variant-numeric:tabular-nums; }
-    .talks .event { font-weight:700; display:block; }
-    .talks .title { display:block; }
+    .logos { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.9rem; }
+    .logos li { position:relative; aspect-ratio:2.3 / 1; border-radius:12px; overflow:hidden; box-shadow:0 1px 0 rgba(15,20,38,.06); }
+    .logos img { position:absolute; inset:12%; width:76%; height:76%; object-fit:contain; opacity:0; }
+    .logos canvas { position:absolute; inset:0; width:100%; height:100%; }
+    @media (prefers-reduced-motion: reduce) { .logos img { opacity:1; } .logos canvas { display:none; } }
     .speaking figure { margin:0; align-self:start; position:sticky; top:2rem; }
     .speaking figure img { width:100%; height:auto; }
     .btn { display:inline-block; margin-top:2rem; padding:0.9rem 1.4rem; background:var(--red); color:#fff; text-decoration:none; font-weight:700; }
@@ -172,17 +172,14 @@
         <div>
           <h2 id="speaking-h">On stage</h2>
           <p class="intro">I speak at Amazon and ecommerce conferences around the world, from small workshops to rooms of thousands. Every talk is built on real tests and real numbers, never theory.</p>
-          <table class="talks">
-            <tbody>
-              <tr><td>2026</td><td><span class="event">Seller Sessions Live</span><span class="title">AI Powered Consumer Testing</span></td></tr>
-              <tr><td>2026</td><td><span class="event">Seller Strategy Summit</span><span class="title">Customer Led Growth. Stop guessing and let real shoppers build your roadmap</span></td></tr>
-              <tr><td>2025</td><td><span class="event">Amazon Biznes Know How, Poland</span><span class="title">Clicks and Conversion workshop with live shopper feedback</span></td></tr>
-              <tr><td>2024</td><td><span class="event">ASGTG AI</span><span class="title">4 Insanely Practical AI Strategies for Amazon Sellers</span></td></tr>
-              <tr><td>2024</td><td><span class="event">Billion Dollar Seller Summit</span><span class="title">Skyrocket Sales with Amazon Testing SOP Secrets</span></td></tr>
-              <tr><td>2024</td><td><span class="event">Online Seller Cruise</span></td></tr>
-              <tr><td>2019</td><td><span class="event">SellerCon</span></td></tr>
-            </tbody>
-          </table>
+          <ul class="logos" aria-label="Events I've spoken at">
+            <li style="background:#04010b"><img src="/assets/logos/seller-sessions.png" alt="Seller Sessions Live" loading="lazy"></li>
+            <li style="background:#ffffff"><img src="/assets/logos/billion-dollar-seller-summit.png" alt="Billion Dollar Seller Summit" loading="lazy"></li>
+            <li style="background:#1a091c"><img src="/assets/logos/prosper.png" alt="Prosper Show" loading="lazy"></li>
+            <li style="background:#ffffff"><img src="/assets/logos/asgtg.png" alt="Amazon Seller Group (ASGTG)" loading="lazy"></li>
+            <li style="background:#ffffff"><img src="/assets/logos/sellercon-amazing.png" alt="SellerCon by Amazing.com" loading="lazy"></li>
+            <li style="background:#ffffff"><img src="/assets/logos/global-sellers.png" alt="Global Sellers, Amazon Biznes Know How, Poland" loading="lazy"></li>
+          </ul>
           <a class="btn" href="https://www.linkedin.com/in/mattkostan">Ask me to speak at your event</a>
         </div>
         <figure>
@@ -361,6 +358,65 @@
       buildShapes(face, pp); resize();
       new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '200px' }).observe(section);
       addEventListener('resize', resize);
+    });
+  })();
+  </script>
+  <script>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tiles = [...document.querySelectorAll('.logos li')].map(li => {
+      const img = li.querySelector('img'), c = document.createElement('canvas');
+      c.setAttribute('aria-hidden', 'true'); li.appendChild(c);
+      return { li, img, c, ctx: c.getContext('2d'), dots: [], t: 0 };
+    });
+    const STEP = 5;
+    function build(tile) {
+      const { li, img, c } = tile, w = li.clientWidth, h = li.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+      c.width = w * dpr; c.height = h * dpr; tile.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // where object-fit: contain puts the image inside the 76% box
+      const bw = w * .76, bh = h * .76, r = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+      const dw = img.naturalWidth * r, dh = img.naturalHeight * r, dx = w * .12 + (bw - dw) / 2, dy = h * .12 + (bh - dh) / 2;
+      const off = document.createElement('canvas'); off.width = Math.ceil(w); off.height = Math.ceil(h);
+      const g = off.getContext('2d', { willReadFrequently: true }); g.drawImage(img, dx, dy, dw, dh);
+      const d = g.getImageData(0, 0, off.width, off.height).data;
+      const bg = getComputedStyle(li).backgroundColor.match(/\d+/g).map(Number);
+      tile.dots = [];
+      for (let y = STEP / 2; y < h; y += STEP) for (let x = STEP / 2; x < w; x += STEP) {
+        const i = ((y | 0) * off.width + (x | 0)) * 4; if (!d[i + 3]) continue;
+        const diff = (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2])) / 765;
+        if (diff < .12) continue;
+        tile.dots.push([x, y, Math.min(1, diff * 1.8), `rgb(${d[i]},${d[i + 1]},${d[i + 2]})`]);
+      }
+      tile.w = w; tile.h = h;
+    }
+    function draw(tile) {
+      const { ctx, t } = tile, e = t * t * (3 - 2 * t);
+      ctx.clearRect(0, 0, tile.w, tile.h);
+      tile.img.style.opacity = e;
+      if (e > .98) return;
+      ctx.globalAlpha = 1 - e;
+      for (const [x, y, k, col] of tile.dots) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, STEP * .5 * (.35 + .65 * k) * (1 + e * .6), 0, 6.283); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    }
+    let running = false;
+    function frame() {
+      if (!running) return;
+      const vh = innerHeight, focus = vh * .5, band = Math.max(70, vh * .09);
+      for (const [n, tile] of tiles.entries()) {
+        const r = tile.li.getBoundingClientRect(), col = n % 2;
+        const dist = Math.abs(r.top + r.height / 2 + col * band * .9 - focus);
+        const goal = 1 - Math.min(1, Math.max(0, (dist - band * .35) / band));
+        const nt = tile.t + (goal - tile.t) * .18;
+        if (Math.abs(nt - tile.t) > .001 || !tile.drawn) { tile.t = nt; draw(tile); tile.drawn = true; }
+      }
+      requestAnimationFrame(frame);
+    }
+    tiles.forEach(t => t.img.loading = 'eager');
+    const ready = tiles.map(t => t.img.decode ? t.img.decode().catch(() => {}) : Promise.resolve());
+    Promise.all(ready).then(() => {
+      tiles.forEach(build);
+      addEventListener('resize', () => tiles.forEach(t => { build(t); t.drawn = false; }));
+      new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '100px' }).observe(document.querySelector('.logos'));
     });
   })();
   </script>
