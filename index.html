@@ -254,6 +254,17 @@
           const px = (i / 4) % S / S - .5, py = Math.floor(i / 4 / S) / S - .4;
           if (d[i + 1] < 55 || d[i] - d[i + 1] > 120 || (px * px) / .09 + (py * py) / .2 > 1) d[i + 3] = 0;
         }
+        // drop stragglers: keep only pixels sitting in a dense patch of face (kills the wall nail and paint flecks)
+        const on = new Uint8Array(S * S), R = 5;
+        for (let k = 0; k < S * S; k++) on[k] = d[k * 4 + 3] > 128 ? 1 : 0;
+        const sum = new Uint32Array((S + 1) * (S + 1));
+        for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) sum[(y + 1) * (S + 1) + x + 1] = on[y * S + x] + sum[y * (S + 1) + x + 1] + sum[(y + 1) * (S + 1) + x] - sum[y * (S + 1) + x];
+        for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+          if (!on[y * S + x]) continue;
+          const x0 = Math.max(x - R, 0), y0 = Math.max(y - R, 0), x1 = Math.min(x + R + 1, S), y1 = Math.min(y + R + 1, S);
+          const n = sum[y1 * (S + 1) + x1] - sum[y0 * (S + 1) + x1] - sum[y1 * (S + 1) + x0] + sum[y0 * (S + 1) + x0];
+          if (n < (x1 - x0) * (y1 - y0) * .45) d[(y * S + x) * 4 + 3] = 0;
+        }
         g.putImageData(id, 0, 0);
       }, { step: 3 }).map(p => [p[0] * 1.15, p[1] * 1.15 - .02, (p[2] + p[3] + p[4]) / 765]);
 
