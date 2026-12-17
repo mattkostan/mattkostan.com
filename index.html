@@ -471,7 +471,7 @@
         const glow = Math.max(lift * .25, shine * .3);
         if (glow) { r += (255 - r) * glow; g += (255 - g) * glow; b += (255 - b) * glow; }
         // small lettering (the Dream 100 medallion) keeps its dots small so it stays readable
-        const fine = (pa[7] || 0) * (1 - e) + (pb[7] || 0) * e, rad = Math.min(q.size, 3.3 - fine * 2.2) * (.65 + lum * .6);
+        const fine = (pa[7] || 0) * (1 - e) + (pb[7] || 0) * e, rad = Math.min(q.size, 1.8 - fine * .7) * (.65 + lum * .6);
         // batch by quantized color so the canvas changes fill style a few hundred times a frame, not thousands
         const key = (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4);
         let bk = dots.get(key); if (!bk) dots.set(key, bk = []); bk.push(x, y, rad);
@@ -502,7 +502,7 @@
       const S = buildStory(faceImg, ppImg, awardImg, { g: extra[0], t: extra[1], inv: extra[2], yel: extra[3], ks: extra[4] });
       shapes = steps.map(s => { if (s.dataset.logo) { const sh = logo(logoImgs[logoSteps.indexOf(s)]); sh.kind = 'logo'; return sh; } const sh = S[s.dataset.shape]; sh.kind = 'story'; return sh; });
       parts = Array.from({ length: N }, () => {
-        return { delay: rnd(0, .2), swirl: rnd(.02, .14), ang: rnd(0, 6.283), size: (.7 + Math.pow(Math.random(), 4) * 2.6) * (small ? .85 : 1),
+        return { delay: rnd(0, .2), swirl: rnd(.02, .14), ang: rnd(0, 6.283), size: (.7 + Math.pow(Math.random(), 4) * 1.1) * (small ? .85 : 1),
           sp: rnd(.6, 1.5), amp: rnd(.5, 1.4), ph: rnd(0, 6.283), ex: 0, halo: Math.random() < .12 };
       });
       resize();
