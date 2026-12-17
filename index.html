@@ -14,16 +14,16 @@
   <meta property="og:title" content="Matt Kostan">
   <meta property="og:description" content="Founder of ProductPinion. Speaker. Builder of brands shaped by real shopper feedback.">
   <meta property="og:url" content="https://mattkostan.com/">
-  <meta property="og:image" content="https://mattkostan.com/assets/stage-poster.jpg">
+  <meta property="og:image" content="https://mattkostan.com/assets/matt-kostan-on-stage.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://mattkostan.com/assets/stage-poster.jpg">
+  <meta name="twitter:image" content="https://mattkostan.com/assets/matt-kostan-on-stage.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Matt Kostan",
     "url": "https://mattkostan.com/",
-    "image": "https://mattkostan.com/assets/photos/headshot.jpg",
+    "image": "https://mattkostan.com/assets/photos/matt-kostan-headshot.jpg",
     "jobTitle": "Founder and CEO",
     "worksFor": { "@type": "Organization", "name": "ProductPinion", "url": "https://productpinion.com" },
     "homeLocation": { "@type": "Place", "name": "Toronto, Ontario, Canada" },
@@ -35,7 +35,7 @@
     @font-face { font-family:"Archivo"; src:url(/assets/fonts/archivo.woff2) format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
     @font-face { font-family:"Poppins"; src:url(/assets/fonts/poppins-700.woff2) format("woff2"); font-weight:700; font-display:swap; }
     @font-face { font-family:"Poppins"; src:url(/assets/fonts/poppins-800.woff2) format("woff2"); font-weight:800; font-display:swap; }
-    h1, h2, .headline, .story .card b, .press strong, .btn { font-family:"Poppins", "Archivo", system-ui, sans-serif; }
+    h1, h2, .headline, .story .card b, .btn { font-family:"Poppins", "Archivo", system-ui, sans-serif; }
     :root { --red:#d30f2f; --red-deep:#a10a23; --navy:#0f1426; --sky:#dce8f5; --peach:#f6b9a3; --paper:#ffffff; --ink:#0f1426; --pp-blue:#09c5ed; --pp-green:#67f9a9; --measure:38rem; }
     * { box-sizing:border-box; }
     html { -webkit-text-size-adjust:100%; }
@@ -46,7 +46,7 @@
     :focus-visible { outline:3px solid var(--peach); outline-offset:3px; }
     .wrap { width:min(100% - 3rem, 72rem); margin-inline:auto; }
 
-    .hero { position:relative; min-height:min(92svh, 860px); display:flex; align-items:flex-end; overflow:hidden; background:var(--navy) url(/assets/stage-poster.jpg) center/cover; color:#fff; }
+    .hero { position:relative; min-height:min(92svh, 860px); display:flex; align-items:flex-end; overflow:hidden; background:var(--navy) url(/assets/matt-kostan-on-stage.jpg) center/cover; color:#fff; }
     .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(15,20,38,.95) 0%, rgba(15,20,38,.62) 40%, rgba(15,20,38,.55) 100%); }
     .hero .wrap { position:relative; z-index:1; padding-bottom:clamp(2rem, 6vw, 4.5rem); }
@@ -57,7 +57,7 @@
     .press { background:var(--ink); color:rgba(255,255,255,.7); border-top:1px solid rgba(255,255,255,.08); }
     .press .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem clamp(1.5rem, 5vw, 4.5rem); padding-block:1.4rem; }
     .press span { font-size:0.95rem; }
-    .press strong { color:#fff; font-weight:700; font-size:clamp(1.05rem, 0.6vw + 0.9rem, 1.35rem); }
+    .press img { height:clamp(1.4rem, 1vw + 1rem, 1.9rem); width:auto; opacity:.8; }
     .hero h1 span, .hero .headline, .hero p { animation:rise .9s cubic-bezier(.2,.7,.2,1) both; }
     .hero h1 span:nth-child(2) { animation-delay:.08s; }
     .hero .headline { animation-delay:.18s; }
@@ -129,8 +129,8 @@
 </head>
 <body>
   <header class="hero">
-    <video autoplay muted loop playsinline preload="metadata" poster="/assets/stage-poster.jpg" aria-label="Matt Kostan speaking on stage">
-      <source src="/assets/stage.mp4" type="video/mp4">
+    <video autoplay muted loop playsinline preload="metadata" poster="/assets/matt-kostan-on-stage.jpg" aria-label="Matt Kostan speaking on stage">
+      <source src="/assets/matt-kostan-speaking.mp4" type="video/mp4">
     </video>
     <div class="wrap">
       <h1><span>Matt</span><span>Kostan</span></h1>
@@ -139,15 +139,15 @@
     </div>
   </header>
   <div class="press" aria-label="Press">
-    <div class="wrap"><span>Featured in</span><strong>Forbes</strong><strong>Entrepreneur</strong><strong>Business Insider</strong></div>
+    <div class="wrap"><span>Featured in</span><img src="/assets/press/matt-kostan-forbes.png" width="135" height="36" alt="Forbes"><img src="/assets/press/matt-kostan-entrepreneur.png" width="182" height="36" alt="Entrepreneur"><img src="/assets/press/matt-kostan-business-insider.png" width="124" height="40" alt="Business Insider"></div>
   </div>
 
   <main>
     <section class="about" aria-labelledby="about-h">
       <div class="wrap">
         <picture>
-          <source srcset="/assets/photos/portrait.webp" type="image/webp">
-          <img src="/assets/photos/portrait.jpg" width="1000" height="1250" alt="Matt Kostan in a red shirt, sitting against a red barn wall" loading="lazy">
+          <source srcset="/assets/photos/matt-kostan-portrait.webp" type="image/webp">
+          <img src="/assets/photos/matt-kostan-portrait.jpg" width="1000" height="1250" alt="Matt Kostan in a red shirt, sitting against a red barn wall" loading="lazy">
         </picture>
         <div class="text">
           <h2 id="about-h">Let the shoppers decide</h2>
@@ -179,9 +179,10 @@
         <div class="step" data-shape="groupon"><div class="card"><b>Every category</b><p>I became one of the largest physical goods distributors for Groupon Canada, which meant split testing deals in almost every product category there is.</p></div></div>
         <div class="step" data-shape="three"><div class="card"><b>3 brands</b><p>Built from scratch to seven figures, each in a completely different category.</p></div></div>
         <div class="step" data-shape="eight"><div class="card"><b>8 Kickstarters</b><p>Launched successfully. Backers told me what to build, and I built it.</p></div></div>
+        <div class="step" data-shape="plans"><div class="card"><b>500+ business plans</b><p>For over 15 years I've helped new founders get off the ground. I help run the Starter Company Plus grants, have reviewed over 500 business plans, and volunteer as a mentor for students in Summer Company.</p></div></div>
         <div class="step" data-shape="award"><div class="card"><b>Dream 100</b><p>Named a Billion Dollar Sellers Dream 100 member, Kevin King's list of the people to follow in the Amazon space.</p></div></div>
         <div class="step pp" data-shape="pp"><div class="card"><b>ProductPinion</b><p>So I built the tool I always wanted. Real shoppers, real feedback, before you spend a dollar. Now hundreds of brands use it to find out why people buy.</p></div></div>
-        <div class="step" data-shape="mic"><div class="card"><b>Speaking engagements</b><p>I take what real shoppers tell us and share it on stages across North America and Europe. Here are a few of the rooms.</p></div></div>
+        <div class="step" data-shape="mic"><div class="card"><b>Speaking engagements</b><p>I take what real shoppers tell us and share it on stage. Small business centers across Canada and the US for over 15 years, and Amazon conferences from Las Vegas to Poland. Here are a few of the rooms.</p></div></div>
         <div class="step logo" data-logo="/assets/logos/seller-sessions.png"></div>
         <div class="step logo" data-logo="/assets/logos/billion-dollar-seller-summit.png"></div>
         <div class="step logo" data-logo="/assets/logos/prosper.png"></div>
@@ -200,8 +201,8 @@
         </div>
         <figure>
           <picture>
-            <source srcset="/assets/photos/full.webp" type="image/webp">
-            <img src="/assets/photos/full.jpg" width="900" height="1350" alt="Matt Kostan standing with arms crossed" loading="lazy">
+            <source srcset="/assets/photos/matt-kostan-full.webp" type="image/webp">
+            <img src="/assets/photos/matt-kostan-full.jpg" width="900" height="1350" alt="Matt Kostan standing with arms crossed" loading="lazy">
           </picture>
         </figure>
       </div>
@@ -376,7 +377,7 @@
       })();
       // three brands, three real logos
       S.three = [
-        ...pickImg(im.inv, 0, -.17, .4, .36, Math.round(N * .4)),
+        ...pickImg(im.inv, 0, -.15, .44, .34, Math.round(N * .4)),
         ...pickImg(im.t, -.31, .2, .4, .2, Math.round(N * .25)),
         ...pickImg(im.yel, .31, .17, .3, .3, N - Math.round(N * .4) - Math.round(N * .25)),
       ];
@@ -401,6 +402,8 @@
         g.lineWidth = 8 * u;
         for (const r of [95, 125]) { g.beginPath(); g.arc(180 * u, 100 * u, r * u, -.55, .55); g.stroke(); g.beginPath(); g.arc(180 * u, 100 * u, r * u, Math.PI - .55, Math.PI + .55); g.stroke(); }
       }, p => { const t = Math.max(0, -p[1] * 1.4 + .3); return [p[0] * 1.15, p[1] * 1.15 + .04, 1, ...mix([9, 197, 237], WHITE, Math.min(t + .35, 1))]; });
+      S.plans = fromDraw((g, s) => { g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${s * .3}px Poppins, sans-serif`; g.fillText('500+', s / 2, s / 2); },
+        p => [p[0] * 1.05, p[1] * 1.05, 1, ...mix(PEACH, WHITE, .35)]);
       S.award = award(awardImg);
       S.pp = fromDraw((g, s) => { g.imageSmoothingQuality = 'high'; g.drawImage(ppImg, s * .1, s * .1, s * .8, s * .8); }, p => [p[0], p[1], 1, p[2], p[3], p[4]]);
       for (const k in S) S[k].sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
@@ -497,7 +500,7 @@
 
     const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = src; });
     const logoSteps = steps.filter(s => s.dataset.logo);
-    Promise.all([load('/assets/photos/headshot.jpg'), load('/assets/pp-icon.png'), load('/assets/dream100-detail.png'), ...['groupon-g', 'brand-t', 'brand-invisaband', 'brand-yellow', 'kickstarter'].map(f => load(`/assets/logos/${f}.png`)), ...logoSteps.map(s => load(s.dataset.logo)), document.fonts.load('800 40px Poppins')]).then(([faceImg, ppImg, awardImg, ...rest]) => {
+    Promise.all([load('/assets/photos/matt-kostan-headshot.jpg'), load('/assets/pp-icon.png'), load('/assets/dream100-detail.png'), ...['groupon-g', 'brand-t', 'brand-invisaband', 'brand-yellow', 'kickstarter'].map(f => load(`/assets/logos/${f}.png`)), ...logoSteps.map(s => load(s.dataset.logo)), document.fonts.load('800 40px Poppins')]).then(([faceImg, ppImg, awardImg, ...rest]) => {
       const extra = rest.slice(0, 5), logoImgs = rest.slice(5, 5 + logoSteps.length);
       const S = buildStory(faceImg, ppImg, awardImg, { g: extra[0], t: extra[1], inv: extra[2], yel: extra[3], ks: extra[4] });
       shapes = steps.map(s => { if (s.dataset.logo) { const sh = logo(logoImgs[logoSteps.indexOf(s)]); sh.kind = 'logo'; return sh; } const sh = S[s.dataset.shape]; sh.kind = 'story'; return sh; });
