@@ -318,23 +318,26 @@
     }
 
     function award(img) {
-      // medallion from the real award, but the name is redrawn big so it reads
-      const S = 640, h = Math.round(S * img.height / img.width), hh = Math.round(h * 1.1);
-      const [, g] = canvasOf(S, hh);
+      // medallion from the real award, with the name redrawn inside it, right under the 100
+      const S = 640, h = Math.round(S * img.height / img.width);
+      const [, g] = canvasOf(S, h);
       g.drawImage(img, 0, 0, S, h);
-      g.clearRect(0, h * .885, S, hh);
-      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.font = `800 ${S * .085}px Poppins, sans-serif`; g.fillText('MATT KOSTAN', S / 2, h * .975);
-      const d = g.getImageData(0, 0, S, hh).data, inner = [], name = [], outer = [];
-      for (let y = 0; y < hh; y++) for (let x = 0; x < S; x++) {
+      g.clearRect(0, h * .885, S, h);
+      const d = g.getImageData(0, 0, S, h).data, inner = [], outer = [], name = [];
+      for (let y = 0; y < h; y++) for (let x = 0; x < S; x++) {
         const al = d[(y * S + x) * 4 + 3] / 255; if (al < .3) continue;
-        const p = [x / S - .5, (y - hh / 2) / S, al];
+        const p = [x / S - .5, (y - h / 2) / S, al];
         const ex = (x / S - .505) / .24, ey = (y / h - .45) / .28;
-        if (y > h * .885) name.push(p); else if (ex * ex + ey * ey < 1) inner.push(p); else if (al > .45) outer.push(p);
+        if (ex * ex + ey * ey < 1) inner.push(p); else if (al > .45) outer.push(p);
       }
-      const pts = [...gridPick(inner, Math.round(N * .5), 1 / S), ...gridPick(name, Math.round(N * .2), 1 / S)];
+      const [, t] = canvasOf(S, h); t.fillStyle = '#fff'; t.textAlign = 'center'; t.textBaseline = 'middle';
+      t.font = `800 100px Poppins, sans-serif`; const fs = Math.min(100 * S * .3 / t.measureText('MATT KOSTAN').width, S * .05);
+      t.font = `800 ${fs}px Poppins, sans-serif`; t.fillText('MATT KOSTAN', S * .505, h * .695);
+      const td = t.getImageData(0, 0, S, h).data;
+      for (let y = 0; y < h; y++) for (let x = 0; x < S; x++) if (td[(y * S + x) * 4 + 3] > 110) name.push([x / S - .5, (y - h / 2) / S, 2]);
+      const pts = [...gridPick(inner, Math.round(N * .48), 1 / S), ...gridPick(name, Math.round(N * .16), 1 / S)];
       pts.push(...gridPick(outer, N - pts.length, 1 / S));
-      return pts.map(p => { const nm = p[1] > (h * .885 - hh / 2) / S; const l = nm ? 1 : p[2]; return [p[0] * 1.2, p[1] * 1.2, l, ...(nm ? mix(PEACH, WHITE, .45) : mix(PEACH, WHITE, .25 + l * .75))]; });
+      return pts.map(p => { const nm = p[2] === 2, l = nm ? 1 : p[2]; return [p[0] * 1.25, p[1] * 1.25 + .03, l, ...(nm ? mix(PEACH, WHITE, .2) : mix(PEACH, WHITE, .25 + l * .75)), undefined, nm ? 1 : .7]; });
     }
 
     function logo(img) {
@@ -426,7 +429,7 @@
 
     
     let t0 = performance.now(), running = false, sp = null, lastOn = -1;
-    const dots = new Map();
+    const dots = new Map(), halos = new Map();
     let mx = -1e4, my = -1e4;
     addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
     document.addEventListener('mouseleave', () => { mx = my = -1e4; });
@@ -448,28 +451,36 @@
         // travel on a curved, wavy path so the swarm visibly flows between shapes
         let x = ax + (bx - ax) * e + Math.cos(q.ang) * arc * q.swirl * unit;
         let y = ay + (by - ay) * e + Math.sin(q.ang) * arc * q.swirl * unit + arc * Math.sin(x * .012 + time * 1.8) * unit * .05;
-        let lift = 0;
+        let lift = 0, shine = 0;
         if (!reduce) {
           // every dot circles its spot a little, and a lot more when the cursor is over it
           const dx = x - mx, dy = y - my, near = dx * dx + dy * dy < 19600 ? 1 - Math.sqrt(dx * dx + dy * dy) / 140 : 0;
           q.ex += (near - q.ex) * .06;
-          const amp = q.amp + q.ex * q.ex * 11, spd = time * q.sp * (1 + q.ex * 1.6);
-          x += Math.cos(spd + q.ph) * amp; y += Math.sin(spd * 1.13 + q.ph) * amp;
+          x += Math.cos(time * q.sp + q.ph) * q.amp; y += Math.sin(time * q.sp * 1.13 + q.ph) * q.amp;
+          // near the cursor they drift wider on a slow, lazy loop
+          const h = q.ex * q.ex * 12; x += Math.cos(time * .7 + q.ph * 2) * h; y += Math.sin(time * .55 + q.ph * 3) * h;
+          // a soft light sweep rolls across the shape
+          const ph = ((x + y * .6) / (W + H) - time * .12) % 1, dd = (ph < 0 ? ph + 1 : ph) - .5;
+          shine = Math.exp(-dd * dd * 90);
           // kickstarter letters hop one after another, counting to 8
           lift = hop(pa[6]) * (1 - e) + hop(pb[6]) * e;
           y -= lift * unit * .04;
         }
         const lum = pa[2] + (pb[2] - pa[2]) * e;
         let r = pa[3] + (pb[3] - pa[3]) * e, g = pa[4] + (pb[4] - pa[4]) * e, b = pa[5] + (pb[5] - pa[5]) * e;
-        if (lift) { r += (255 - r) * lift * .25; g += (255 - g) * lift * .25; b += (255 - b) * lift * .25; }
-        const rad = q.size * (.65 + lum * .6);
+        const glow = Math.max(lift * .25, shine * .3);
+        if (glow) { r += (255 - r) * glow; g += (255 - g) * glow; b += (255 - b) * glow; }
+        // small lettering (the Dream 100 medallion) keeps its dots small so it stays readable
+        const fine = (pa[7] || 0) * (1 - e) + (pb[7] || 0) * e, rad = Math.min(q.size, 3.3 - fine * 2.2) * (.65 + lum * .6);
         // batch by quantized color so the canvas changes fill style a few hundred times a frame, not thousands
         const key = (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4);
         let bk = dots.get(key); if (!bk) dots.set(key, bk = []); bk.push(x, y, rad);
+        if (q.halo) { let hb = halos.get(key); if (!hb) halos.set(key, hb = []); hb.push(x, y, rad * 3); }
       }
       const css = k => `${(k >> 8 & 15) * 17},${(k >> 4 & 15) * 17},${(k & 15) * 17}`;
+      for (const [k, a] of halos) { ctx.fillStyle = `rgba(${css(k)},.08)`; ctx.beginPath(); for (let j = 0; j < a.length; j += 3) { ctx.moveTo(a[j] + a[j + 2], a[j + 1]); ctx.arc(a[j], a[j + 1], a[j + 2], 0, 6.283); } ctx.fill(); }
       for (const [k, a] of dots) { ctx.fillStyle = `rgba(${css(k)},.9)`; ctx.beginPath(); for (let j = 0; j < a.length; j += 3) { ctx.moveTo(a[j] + a[j + 2], a[j + 1]); ctx.arc(a[j], a[j + 1], a[j + 2], 0, 6.283); } ctx.fill(); }
-      dots.clear();
+      dots.clear(); halos.clear();
 
       // event names follow the logos
       const li = sp - logoStart;
@@ -492,7 +503,7 @@
       shapes = steps.map(s => { if (s.dataset.logo) { const sh = logo(logoImgs[logoSteps.indexOf(s)]); sh.kind = 'logo'; return sh; } const sh = S[s.dataset.shape]; sh.kind = 'story'; return sh; });
       parts = Array.from({ length: N }, () => {
         return { delay: rnd(0, .2), swirl: rnd(.02, .14), ang: rnd(0, 6.283), size: (.7 + Math.pow(Math.random(), 4) * 2.6) * (small ? .85 : 1),
-          sp: rnd(.6, 1.5), amp: rnd(.5, 1.4), ph: rnd(0, 6.283), ex: 0 };
+          sp: rnd(.6, 1.5), amp: rnd(.5, 1.4), ph: rnd(0, 6.283), ex: 0, halo: Math.random() < .12 };
       });
       resize();
       new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '200px' }).observe(section);
