@@ -46,8 +46,8 @@
     :focus-visible { outline:3px solid var(--peach); outline-offset:3px; }
     .wrap { width:min(100% - 3rem, 72rem); margin-inline:auto; }
 
-    .hero { position:relative; min-height:min(92svh, 860px); display:flex; align-items:flex-end; overflow:hidden; background:var(--navy) url(/assets/matt-kostan-on-stage.jpg) center/cover; color:#fff; }
-    .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .hero { position:relative; min-height:min(92svh, 860px); display:flex; align-items:flex-end; overflow:hidden; background:var(--navy) url(/assets/matt-kostan-on-stage.jpg) center top/cover; color:#fff; }
+    .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 0; }
     .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(15,20,38,.95) 0%, rgba(15,20,38,.62) 40%, rgba(15,20,38,.55) 100%); }
     .hero .wrap { position:relative; z-index:1; padding-bottom:clamp(2rem, 6vw, 4.5rem); }
     .hero h1 { margin:0; font-weight:800; text-transform:uppercase; line-height:.9; letter-spacing:-0.02em; font-size:clamp(3.4rem, 14vw, 12rem); }
