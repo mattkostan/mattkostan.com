@@ -426,7 +426,10 @@
 
     
     let t0 = performance.now(), running = false, sp = null, lastOn = -1;
-    const dots = new Map(), halos = new Map();
+    const dots = new Map();
+    let mx = -1e4, my = -1e4;
+    addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+    document.addEventListener('mouseleave', () => { mx = my = -1e4; });
     function frame(now) {
       if (!running) return;
       const time = (now - t0) / 1000, target = progress();
@@ -437,7 +440,6 @@
       const A = shapes[i], B = shapes[i + 1], LA = layout(A.kind), LB = layout(B.kind);
       const unit = Math.min(W, H);
       ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
       const hop = j => { if (j === undefined) return 0; const t = (time * 1.1 - j * .16) % 2.4; return t > 0 && t < .45 ? Math.sin(t / .45 * Math.PI) : 0; };
       for (let k = 0; k < N; k++) {
         const pa = A[k], pb = B[k], q = parts[k];
@@ -446,33 +448,28 @@
         // travel on a curved, wavy path so the swarm visibly flows between shapes
         let x = ax + (bx - ax) * e + Math.cos(q.ang) * arc * q.swirl * unit;
         let y = ay + (by - ay) * e + Math.sin(q.ang) * arc * q.swirl * unit + arc * Math.sin(x * .012 + time * 1.8) * unit * .05;
-        let shine = 0;
+        let lift = 0;
         if (!reduce) {
-          // always moving: every dot circles its spot a little
-          x += Math.cos(time * q.sp + q.ph) * q.amp; y += Math.sin(time * q.sp * 1.13 + q.ph) * q.amp;
-          // a slow light sweep rolls across the shape and lifts the dots it passes
-          const ph = ((x + y * .6) / (W + H) - time * .16) % 1, dd = (ph < 0 ? ph + 1 : ph) - .5;
-          shine = Math.exp(-dd * dd * 140);
-          y -= shine * unit * .008;
+          // every dot circles its spot a little, and a lot more when the cursor is over it
+          const dx = x - mx, dy = y - my, near = dx * dx + dy * dy < 19600 ? 1 - Math.sqrt(dx * dx + dy * dy) / 140 : 0;
+          q.ex += (near - q.ex) * .06;
+          const amp = q.amp + q.ex * q.ex * 11, spd = time * q.sp * (1 + q.ex * 1.6);
+          x += Math.cos(spd + q.ph) * amp; y += Math.sin(spd * 1.13 + q.ph) * amp;
           // kickstarter letters hop one after another, counting to 8
-          const hp = hop(pa[6]) * (1 - e) + hop(pb[6]) * e;
-          if (hp) { y -= hp * unit * .04; shine = Math.max(shine, hp * .8); }
+          lift = hop(pa[6]) * (1 - e) + hop(pb[6]) * e;
+          y -= lift * unit * .04;
         }
         const lum = pa[2] + (pb[2] - pa[2]) * e;
         let r = pa[3] + (pb[3] - pa[3]) * e, g = pa[4] + (pb[4] - pa[4]) * e, b = pa[5] + (pb[5] - pa[5]) * e;
-        if (shine) { r += (255 - r) * shine * .6; g += (255 - g) * shine * .6; b += (255 - b) * shine * .6; }
-        const tw = reduce ? 1 : .78 + .22 * Math.sin(time * q.tw + q.ph);
-        const rad = q.size * (.6 + lum * .7) * tw * (1 + shine * .7) * .9;
+        if (lift) { r += (255 - r) * lift * .25; g += (255 - g) * lift * .25; b += (255 - b) * lift * .25; }
+        const rad = q.size * (.65 + lum * .6);
         // batch by quantized color so the canvas changes fill style a few hundred times a frame, not thousands
-        const key = ((r >> 4) << 9 | (g >> 4) << 5 | (b >> 4) << 1 | (q.roam ? 1 : 0));
+        const key = (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4);
         let bk = dots.get(key); if (!bk) dots.set(key, bk = []); bk.push(x, y, rad);
-        if (q.halo || shine > .5) { const hk = key >> 1 << 1 | (shine > .5 ? 1 : 0); let hb = halos.get(hk); if (!hb) halos.set(hk, hb = []); hb.push(x, y, rad * 3.2); }
       }
-      const css = k => `${(k >> 9 & 15) * 17},${(k >> 5 & 15) * 17},${(k >> 1 & 15) * 17}`;
-      for (const [k, a] of halos) { ctx.fillStyle = `rgba(${css(k)},${k & 1 ? .2 : .1})`; ctx.beginPath(); for (let j = 0; j < a.length; j += 3) { ctx.moveTo(a[j] + a[j + 2], a[j + 1]); ctx.arc(a[j], a[j + 1], a[j + 2], 0, 6.283); } ctx.fill(); }
-      for (const [k, a] of dots) { ctx.fillStyle = `rgba(${css(k)},${k & 1 ? .6 : .95})`; ctx.beginPath(); for (let j = 0; j < a.length; j += 3) ctx.rect(a[j] - a[j + 2], a[j + 1] - a[j + 2], a[j + 2] * 2, a[j + 2] * 2); ctx.fill(); }
-      dots.clear(); halos.clear();
-      ctx.globalCompositeOperation = 'source-over';
+      const css = k => `${(k >> 8 & 15) * 17},${(k >> 4 & 15) * 17},${(k & 15) * 17}`;
+      for (const [k, a] of dots) { ctx.fillStyle = `rgba(${css(k)},.9)`; ctx.beginPath(); for (let j = 0; j < a.length; j += 3) { ctx.moveTo(a[j] + a[j + 2], a[j + 1]); ctx.arc(a[j], a[j + 1], a[j + 2], 0, 6.283); } ctx.fill(); }
+      dots.clear();
 
       // event names follow the logos
       const li = sp - logoStart;
@@ -494,8 +491,8 @@
       const S = buildStory(faceImg, ppImg, awardImg, { g: extra[0], t: extra[1], inv: extra[2], yel: extra[3], ks: extra[4] });
       shapes = steps.map(s => { if (s.dataset.logo) { const sh = logo(logoImgs[logoSteps.indexOf(s)]); sh.kind = 'logo'; return sh; } const sh = S[s.dataset.shape]; sh.kind = 'story'; return sh; });
       parts = Array.from({ length: N }, () => {
-        return { delay: rnd(0, .2), swirl: rnd(.02, .14), ang: rnd(0, 6.283), size: rnd(.6, 1.45) * (small ? .85 : 1), halo: Math.random() < .14,
-          sp: rnd(.7, 1.8), amp: rnd(.5, 1.4), roam: false, tw: rnd(1.5, 4), ph: rnd(0, 6.283) };
+        return { delay: rnd(0, .2), swirl: rnd(.02, .14), ang: rnd(0, 6.283), size: (.7 + Math.pow(Math.random(), 4) * 2.6) * (small ? .85 : 1),
+          sp: rnd(.6, 1.5), amp: rnd(.5, 1.4), ph: rnd(0, 6.283), ex: 0 };
       });
       resize();
       new IntersectionObserver(([en]) => { const was = running; running = en.isIntersecting; if (running && !was) requestAnimationFrame(frame); }, { rootMargin: '200px' }).observe(section);
