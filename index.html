@@ -77,7 +77,10 @@
 
     .story { position:relative; background:var(--ink); color:#fff; clip-path:inset(0); }
     .story .stage { position:sticky; top:0; height:100vh; height:100svh; margin-bottom:-100vh; margin-bottom:-100svh; }
-    .story canvas { display:block; width:100%; height:100%; }
+    .story canvas { position:relative; display:block; width:100%; height:100%; }
+    .story .bgs { position:absolute; inset:0; overflow:hidden; }
+    .story .bgs > * { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.1) blur(1px); opacity:0; transition:opacity .8s; }
+    .story .bgs > .on { opacity:.2; }
     .story .names { position:absolute; left:0; right:0; bottom:8vh; overflow:hidden; opacity:0; transition:opacity .5s; pointer-events:none; }
     .story .names.show { opacity:1; }
     .story .names p { margin:0 0 .9rem; text-align:center; font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--pp-blue); }
@@ -99,6 +102,9 @@
     .speaking .intro { max-width:var(--measure); margin:0 0 2rem; }
     .speaking figure { margin:0; align-self:start; position:sticky; top:2rem; }
     .speaking figure img { width:100%; height:auto; }
+    .speaking .gallery { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:1rem; margin-top:clamp(3rem, 6vw, 5rem); padding:0; list-style:none; }
+    .gallery img { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:10px; }
+    .gallery span { display:block; margin-top:.5rem; font-size:.85rem; color:var(--ink); opacity:.75; }
     .btn { display:inline-block; margin-top:2rem; padding:0.9rem 1.4rem; background:var(--red); color:#fff; text-decoration:none; font-weight:700; }
     .btn:hover { background:var(--red-deep); }
 
@@ -121,6 +127,8 @@
       .story .step:first-child { padding-top:0; align-items:flex-end; }
       .story .card { padding:1.25rem 1.4rem; }
       .speaking figure { position:static; order:-1; max-width:16rem; }
+      .speaking .gallery { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:.5rem; }
+      .gallery li { flex:0 0 62%; scroll-snap-align:start; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero video { display:none; }
@@ -161,6 +169,11 @@
 
     <section class="story" aria-labelledby="story-h">
       <div class="stage">
+        <div class="bgs" aria-hidden="true">
+          <video data-for="1" muted loop playsinline preload="none" poster="/assets/video/matt-kostan-speaking-bdss.jpg"><source src="/assets/video/matt-kostan-speaking-bdss.mp4" type="video/mp4"></video>
+          <img data-for="2" src="/assets/photos/matt-kostan-speaking-prosper-show.jpg" alt="" loading="lazy" style="object-position:50% 60%">
+          <video data-for="3" muted loop playsinline preload="none" poster="/assets/video/matt-kostan-speaking-asgtg.jpg" style="object-position:50% 30%"><source src="/assets/video/matt-kostan-speaking-asgtg.mp4" type="video/mp4"></video>
+        </div>
         <canvas id="story-canvas" aria-hidden="true"></canvas>
         <div class="names">
           <p>Where I've spoken</p>
@@ -207,6 +220,13 @@
           </picture>
         </figure>
       </div>
+      <ul class="gallery wrap" aria-label="Photos from my talks">
+        <li><picture><source srcset="/assets/photos/matt-kostan-speaking-bdss.webp" type="image/webp"><img src="/assets/photos/matt-kostan-speaking-bdss.jpg" width="900" height="1200" alt="Matt Kostan presenting on email marketing at the Billion Dollar Seller Summit" loading="lazy"></picture><span>Billion Dollar Seller Summit</span></li>
+        <li><picture><source srcset="/assets/photos/matt-kostan-speaking-prosper-show.webp" type="image/webp"><img src="/assets/photos/matt-kostan-speaking-prosper-show.jpg" width="900" height="1200" alt="Matt Kostan speaking on stage at Prosper Show" loading="lazy"></picture><span>Prosper Show</span></li>
+        <li><picture><source srcset="/assets/photos/matt-kostan-speaking-asgtg.webp" type="image/webp"><img src="/assets/photos/matt-kostan-speaking-asgtg.jpg" width="900" height="1200" alt="Matt Kostan speaking at the Amazon Seller Group podium" loading="lazy"></picture><span>Amazon Seller Group</span></li>
+        <li><picture><source srcset="/assets/photos/matt-kostan-speaking-bdss-kauai.webp" type="image/webp"><img src="/assets/photos/matt-kostan-speaking-bdss-kauai.jpg" width="900" height="1200" alt="Matt Kostan on stage at the Billion Dollar Seller Summit in Kauai" loading="lazy"></picture><span>Billion Dollar Seller Summit, Kauai</span></li>
+        <li><picture><source srcset="/assets/photos/matt-kostan-speaking-prosper-show-panel.webp" type="image/webp"><img src="/assets/photos/matt-kostan-speaking-prosper-show-panel.jpg" width="900" height="1200" alt="Matt Kostan presenting at the Prosper Show podium" loading="lazy"></picture><span>Prosper Show</span></li>
+      </ul>
     </section>
 
     <section class="listen wrap" aria-labelledby="listen-h">
@@ -432,7 +452,8 @@
     }
 
     
-    let t0 = performance.now(), running = false, sp = null, lastOn = -1;
+    let t0 = performance.now(), running = false, sp = null, lastOn = -1, lastBg = -2;
+    const bgs = [...section.querySelectorAll('.bgs > *')];
     const dots = new Map(), halos = new Map();
     let mx = -1e4, my = -1e4;
     addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
@@ -495,6 +516,12 @@
         strip.style.transform = `translateX(${W / 2 - (xa + (xb - xa) * ease(Math.min(Math.max((ff - .12) / .76, 0), 1)))}px)`;
         const on = Math.max(0, Math.min(Math.round(li), names.length - 1));
         if (on !== lastOn) { names.forEach((n, k) => n.classList.toggle('on', k === on)); lastOn = on; }
+      }
+      // faint footage of the talk behind each logo, when there is some
+      const act = li > -.5 ? Math.min(Math.round(li), names.length - 1) : -1;
+      if (act !== lastBg) {
+        lastBg = act;
+        bgs.forEach(el => { const on = +el.dataset.for === act; el.classList.toggle('on', on); if (el.tagName === 'VIDEO') { if (on && !reduce) el.play().catch(() => {}); else el.pause(); } });
       }
       requestAnimationFrame(frame);
     }
